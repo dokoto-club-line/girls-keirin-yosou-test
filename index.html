@@ -2665,6 +2665,7 @@ prefetchSchedule();
 
 
     
+
 function openSchedule() {
 
   document.getElementById("topPage").style.display = "none";
@@ -2672,39 +2673,47 @@ function openSchedule() {
 
   window.scrollTo(0, 0);
 
-  if (window.schedulePrefetchData) {
+  const list = document.getElementById("scheduleList");
 
-    renderSchedule(
-      window.schedulePrefetchData
-    );
+  // 取得済みなら、そのデータを表示
+  if (window.scheduleDataReady) {
 
-    return;
-  }
-
-  // 先読み中なら、別リクエストを送らずに完了を待つ
-  if (window.schedulePrefetchLoading) {
-
-    const waitTimer = setInterval(function() {
-
-      if (window.schedulePrefetchData) {
-
-        clearInterval(waitTimer);
-
-        renderSchedule(
-          window.schedulePrefetchData
-        );
-
-      }
-
-    }, 100);
+    renderSchedule(window.scheduleData);
 
     return;
+
   }
 
-  // 先読みが開始されていない場合だけ通常取得
-  loadSchedule();
+  // 読み込み中表示
+  list.innerHTML =
+    '<div class="schedule-message">読み込み中です…</div>';
+
+  // 共通の取得処理を使用
+  prefetchSchedule()
+
+    .then(function(schedules) {
+
+      renderSchedule(schedules);
+
+    })
+
+    .catch(function(error) {
+
+      console.error(
+        "スケジュール取得エラー:",
+        error
+      );
+
+      list.innerHTML =
+        '<div class="schedule-message">' +
+        'スケジュールを取得できませんでした。' +
+        '<br>時間をおいて再度お試しください。' +
+        '</div>';
+
+    });
 
 }
+
 
 
     function formatJapaneseDate(dateText, weekday) {
@@ -2765,115 +2774,6 @@ function openSchedule() {
       document.getElementById("topPage").style.display = "block";
 
       window.scrollTo(0, 0);
-
-    }
-
-
-    function loadSchedule() {
-
-      const list =
-        document.getElementById("scheduleList");
-
-      list.innerHTML =
-        '<div class="schedule-message">読み込み中です…</div>';
-
-
-      const callbackName =
-        "scheduleCallback_" + Date.now();
-
-
-      window[callbackName] =
-        function(response) {
-
-          try {
-
-            if (
-              !response ||
-              response.success !== true
-            ) {
-
-              throw new Error(
-                response && response.error
-                  ? response.error
-                  : "データ取得に失敗しました。"
-              );
-
-            }
-
-            window.featuredRidersData =
-              response.featuredRiders || [];
-
-            /*
-             * 日別予想
-             *
-             * GASから返ってきた日別予想を保存します。
-             * API側の項目名が predictions / dailyPredictions
-             * のどちらでも受け取れるようにしています。
-             */
-            window.dailyPredictionsData =
-              response.dailyPredictions ||
-              response.predictions ||
-              [];
-
-            renderSchedule(
-              response.schedules || []
-            );
-
-          } catch (error) {
-
-            console.error(error);
-
-            list.innerHTML =
-              '<div class="schedule-message">' +
-              'スケジュールを取得できませんでした。' +
-              '<br>時間をおいて再度お試しください。' +
-              '</div>';
-
-          } finally {
-
-            cleanup();
-
-          }
-
-        };
-
-
-      const script =
-        document.createElement("script");
-
-
-  script.src =
-  GAS_API_URL +
-  "?mode=schedule&callback=" +
-  encodeURIComponent(callbackName);
-
-
-      script.onerror =
-        function() {
-
-          list.innerHTML =
-            '<div class="schedule-message">' +
-            'スケジュールを取得できませんでした。' +
-            '<br>時間をおいて再度お試しください。' +
-            '</div>';
-
-          cleanup();
-
-        };
-
-
-      document.body.appendChild(script);
-
-
-      function cleanup() {
-
-        delete window[callbackName];
-
-        if (script.parentNode) {
-          script.parentNode.removeChild(script);
-        }
-
-      }
 
     }
 
@@ -3092,57 +2992,51 @@ document.querySelector(".detail-content")
   }
 
 
-  /*
-   * ========================================
-   * すでに共通データ取得済み
-   * ========================================
-   */
+  
+  // ========================================
+  // 詳細データ取得
+  // mode=detail
+  // ========================================
 
-  if (window.appDataReady === true) {
+  loadDetailData()
 
-    showScheduleDetail();
-
-    window.scrollTo(0, 0);
-
-    return;
-
-  }
-
-
-  /*
-   * ========================================
-   * まだ取得中なら完了を待つ
-   * ========================================
-   */
-
-  const handleAppDataReady =
-    function() {
+    .then(function() {
 
       showScheduleDetail();
 
       window.scrollTo(0, 0);
 
-    };
+    })
 
+    .catch(function(error) {
 
-  window.addEventListener(
-    "appDataReady",
-    handleAppDataReady,
-    {
-      once: true
-    }
-  );
+      console.error(
+        "開催詳細データ取得エラー:",
+        error
+      );
 
+      if (featuredList) {
 
-  /*
-   * ========================================
-   * 共通データ取得開始
-   * ========================================
-   */
+        featuredList.innerHTML =
+          '<div class="featured-empty">' +
+          '注目選手の情報を取得できませんでした。' +
+          '</div>';
 
-  loadAppData();
+      }
+
+      if (predictionList) {
+
+        predictionList.innerHTML =
+          '<div class="prediction-empty">' +
+          '当日予想の情報を取得できませんでした。' +
+          '</div>';
+
+      }
+
+    });
 
 }
+
 
     /*
      * 開催詳細 → トップ
@@ -4113,6 +4007,7 @@ function openCurrent() {
 
 
 
+
 function openToday() {
 
   const today =
@@ -4212,39 +4107,31 @@ function openToday() {
   }
 
 
-  // すでにデータ取得済みなら
-  // そのまま表示
-  if (window.appDataReady === true) {
+  // ========================================
+  // 日別予想取得
+  // mode=detail
+  // ========================================
 
-    showTodayPredictions();
+  loadDetailData()
 
-    return;
-
-  }
-
-
-  // まだ取得できていない場合
-  // GAS_APP_DATAを待つ
-
-  const handleAppDataReady =
-    function() {
+    .then(function() {
 
       showTodayPredictions();
 
-    };
+    })
 
+    .catch(function(error) {
 
-  window.addEventListener(
-    "appDataReady",
-    handleAppDataReady,
-    {
-      once: true
-    }
-  );
+      console.error(
+        "本日の予想データ取得エラー:",
+        error
+      );
 
+      alert(
+        "本日の予想を取得できませんでした。時間をおいて再度お試しください。"
+      );
 
-  // データ取得開始
-  loadAppData();
+    });
 
 }
 
