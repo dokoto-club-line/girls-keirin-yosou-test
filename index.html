@@ -2436,173 +2436,233 @@
 
     window.scheduleData = [];
 
+
 // ========================================
-// 予想スケジュール先読み
+// データ取得管理
 // ========================================
 
 window.schedulePrefetchData = null;
 window.schedulePrefetchLoading = false;
-window.schedulePrefetchCallback = null;
 
+window.scheduleData = [];
+window.featuredRidersData = [];
+window.dailyPredictionsData = [];
+
+window.scheduleDataReady = false;
+window.detailDataReady = false;
+
+window.scheduleDataPromise = null;
+window.detailDataPromise = null;
+
+
+// ========================================
+// JSONP共通取得処理
+// ========================================
+
+function fetchGasData(mode) {
+
+  return new Promise(function(resolve, reject) {
+
+    const callbackName =
+      "gasCallback_" + mode + "_" + Date.now();
+
+    const script =
+      document.createElement("script");
+
+    let completed = false;
+
+    function cleanup() {
+
+      if (completed) return;
+
+      completed = true;
+
+      delete window[callbackName];
+
+      if (script.parentNode) {
+        script.parentNode.removeChild(script);
+      }
+
+    }
+
+    window[callbackName] = function(response) {
+
+      cleanup();
+
+      if (!response || response.success !== true) {
+
+        reject(
+          new Error(
+            response && response.error
+              ? response.error
+              : "データ取得に失敗しました。"
+          )
+        );
+
+        return;
+      }
+
+      resolve(response);
+
+    };
+
+    script.src =
+      GAS_API_URL +
+      "?mode=" + encodeURIComponent(mode) +
+      "&callback=" + encodeURIComponent(callbackName);
+
+    script.onerror = function() {
+
+      cleanup();
+
+      reject(
+        new Error("GASとの通信に失敗しました。")
+      );
+
+    };
+
+    document.body.appendChild(script);
+
+  });
+
+}
+
+
+// ========================================
+// スケジュール取得
+// mode=schedule
+// ========================================
 
 function prefetchSchedule() {
 
-  // すでに取得済みなら何もしない
-  if (window.schedulePrefetchData) {
-    return;
-  }
-
-  // 取得中なら重複取得しない
-  if (window.schedulePrefetchLoading) {
-    return;
+  if (window.scheduleDataPromise) {
+    return window.scheduleDataPromise;
   }
 
   window.schedulePrefetchLoading = true;
 
+  window.scheduleDataPromise =
+    fetchGasData("schedule")
 
-  function useAppData() {
+      .then(function(response) {
 
-    try {
+        window.scheduleData =
+          response.schedules || [];
 
-      window.schedulePrefetchData =
-        window.scheduleData || [];
+        window.schedulePrefetchData =
+          window.scheduleData;
 
+        window.scheduleDataReady = true;
 
-      console.log(
-        "★ スケジュール先読み完了"
-      );
+        console.log(
+          "★ スケジュール取得完了",
+          window.scheduleData
+        );
 
-      console.log(
-        "★ スケジュール:",
-        window.schedulePrefetchData
-      );
+        return window.scheduleData;
 
+      })
 
-    } catch (error) {
+      .catch(function(error) {
 
-      console.error(
-        "schedule prefetch error:",
-        error
-      );
+        console.error(
+          "スケジュール取得エラー:",
+          error
+        );
 
-    } finally {
+        window.scheduleDataPromise = null;
 
-      window.schedulePrefetchLoading = false;
+        throw error;
 
-    }
+      })
 
-  }
+      .finally(function() {
 
+        window.schedulePrefetchLoading = false;
 
-  // すでに共通データを取得済みなら
-  // そのまま利用
-  if (window.appDataReady === true) {
+      });
 
-    useAppData();
-
-    return;
-
-  }
-
-
-  // 共通データ取得完了を待つ
-  const handleAppDataReady =
-    function() {
-
-      useAppData();
-
-    };
-
-
-  window.addEventListener(
-    "appDataReady",
-    handleAppDataReady,
-    {
-      once: true
-    }
-  );
-
-
-  // 共通データ取得開始
-  loadAppData();
+  return window.scheduleDataPromise;
 
 }
-    
-    window.dailyPredictionsData = [];
 
 
 // ========================================
-// HtmlService 共通データ受信
+// 詳細データ取得
+// mode=detail
 // ========================================
 
-window.addEventListener("message", function(event) {
+function loadDetailData() {
 
-  if (
-    !event.data ||
-    event.data.type !== "GAS_APP_DATA"
-  ) {
-    return;
+  if (window.detailDataReady) {
+    return Promise.resolve({
+      featuredRiders: window.featuredRidersData,
+      dailyPredictions: window.dailyPredictionsData
+    });
   }
 
-  const data =
-    event.data.data;
-
-  if (
-    !data ||
-    data.success !== true
-  ) {
-    console.error(
-      "★ GAS_APP_DATA エラー:",
-      data
-    );
-    return;
+  if (window.detailDataPromise) {
+    return window.detailDataPromise;
   }
 
-  window.scheduleData =
-    data.schedules || [];
+  window.detailDataPromise =
+    fetchGasData("detail")
 
-  window.featuredRidersData =
-    data.featuredRiders || [];
+      .then(function(response) {
 
-  window.dailyPredictionsData =
-    data.dailyPredictions || [];
+        window.featuredRidersData =
+          response.featuredRiders || [];
 
-  console.log(
-    "★ GAS_APP_DATA 受信成功"
-  );
+        window.dailyPredictionsData =
+          response.dailyPredictions ||
+          response.predictions ||
+          [];
 
-  console.log(
-    "★ スケジュール:",
-    window.scheduleData
-  );
+        window.detailDataReady = true;
 
-  console.log(
-    "★ 注目選手:",
-    window.featuredRidersData
-  );
+        console.log(
+          "★ 詳細データ取得完了"
+        );
 
-  console.log(
-    "★ 日別予想:",
-    window.dailyPredictionsData
-  );
-window.appDataReady = true;
-window.dispatchEvent(new Event("appDataReady"));
+        console.log(
+          "★ 注目選手:",
+          window.featuredRidersData
+        );
 
-});
+        console.log(
+          "★ 日別予想:",
+          window.dailyPredictionsData
+        );
 
-function loadAppData() {
+        return response;
 
-  const appDataFrame =
-    document.createElement("iframe");
+      })
 
-  appDataFrame.src =
-    "https://script.google.com/macros/s/AKfycbzZgmnWgmHdmk6e_agPRdZOGfTZ4uRzyrAnvehbNzAl9lF_iqYSjXFbYy3P7FrGOKk/exec";
+      .catch(function(error) {
 
-  appDataFrame.style.display = "none";
+        console.error(
+          "詳細データ取得エラー:",
+          error
+        );
 
-  document.body.appendChild(appDataFrame);
+        window.detailDataPromise = null;
+
+        throw error;
+
+      });
+
+  return window.detailDataPromise;
 
 }
+
+
+// ========================================
+// 初回読み込み
+// スケジュールだけ先読み
+// ========================================
+
+prefetchSchedule();
+
 
     
 function openSchedule() {
