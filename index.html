@@ -3955,12 +3955,16 @@ gtag('event', 'start_list_click', {
 
     }
 
+
 function openCurrent() {
-  window.predictionEntrySource = 'current';
+
+  window.predictionEntrySource = "current";
 
   const today = getTodayInJapan();
-    getTodayInJapan();
 
+  // ========================================
+  // 現在開催中の情報を表示
+  // ========================================
 
   function showCurrentSchedule() {
 
@@ -3978,62 +3982,56 @@ function openCurrent() {
           }
         );
 
+      // ------------------------------------
+      // 現在開催中の開催がない場合
+      // ------------------------------------
 
-   if (!currentSchedule) {
+      if (!currentSchedule) {
 
-  // 現在開催中の情報がなくても
-  // ポップアップは表示せず、現在開催中の画面を開く
+        document.querySelector(".app")
+          .style.display = "none";
 
-  document.querySelector(".app").style.display = "none";
+        document.getElementById("schedulePage")
+          .classList.remove("active");
 
-  document.getElementById("schedulePage")
-    .classList.remove("active");
+        document.getElementById("detailPage")
+          .classList.add("active");
 
-  document.getElementById("detailPage")
-    .classList.add("active");
+        document.getElementById("detailHeaderTitle")
+          .textContent = "現在開催中";
 
-  // 詳細ページのタイトル
-  document.getElementById("detailHeaderTitle")
-    .textContent = "現在開催中";
+        document.getElementById("detailHeaderPeriod")
+          .textContent = "現在開催中の開催はありません。";
 
-  // 現在開催中の情報がないことを表示
-  document.getElementById("detailHeaderPeriod")
-    .textContent = "現在開催中の開催はありません。";
+        document.querySelector(".detail-content")
+          .style.display = "none";
 
-  // 注目選手・当日予想一覧は表示しない
-  document.querySelector(".detail-content")
-    .style.display = "none";
+        window.scrollTo(0, 0);
 
-  window.scrollTo(0, 0);
+        return;
 
-  return;
-}
+      }
 
-      document
-        .querySelector(".app")
+      // ------------------------------------
+      // 開催情報を表示
+      // ------------------------------------
+
+      document.querySelector(".app")
         .style.display = "none";
 
+      document.getElementById("schedulePage")
+        .classList.remove("active");
 
-      document
-        .getElementById("schedulePage")
-        .classList
-        .remove("active");
+      document.getElementById("detailPage")
+        .classList.add("active");
 
+      document.querySelector(".detail-content")
+        .style.display = "";
 
-      document
-        .getElementById("detailPage")
-        .classList
-        .add("active");
+      document.getElementById("detailHeaderTitle")
+        .textContent = currentSchedule.venueText;
 
-
-      document
-        .getElementById("detailHeaderTitle")
-        .textContent =
-        currentSchedule.venueText;
-
-
-      document
-        .getElementById("detailHeaderPeriod")
+      document.getElementById("detailHeaderPeriod")
         .textContent =
         formatJapaneseDate(
           currentSchedule.startDate,
@@ -4046,24 +4044,21 @@ function openCurrent() {
         ) +
         " 開催";
 
-
+      // 注目選手
       renderFeaturedRiders(
         currentSchedule.id
       );
 
-
+      // 日別予想
       renderDailyPredictions(
         currentSchedule
       );
 
-
       window.scrollTo(0, 0);
-
 
       console.log(
         "★ 現在開催中の情報表示完了"
       );
-
 
     } catch (error) {
 
@@ -4081,41 +4076,41 @@ function openCurrent() {
   }
 
 
-  // すでにデータ取得済みなら
-  // そのまま表示
-  if (window.appDataReady === true) {
+  // ========================================
+  // データ取得
+  // ① スケジュール
+  // ② 注目選手・日別予想
+  // ========================================
 
-    showCurrentSchedule();
+  prefetchSchedule()
 
-    return;
+    .then(function() {
 
-  }
+      return loadDetailData();
 
+    })
 
-  // まだ取得できていない場合
-  // GAS_APP_DATAを待つ
-
-  const handleAppDataReady =
-    function() {
+    .then(function() {
 
       showCurrentSchedule();
 
-    };
+    })
 
+    .catch(function(error) {
 
-  window.addEventListener(
-    "appDataReady",
-    handleAppDataReady,
-    {
-      once: true
-    }
-  );
+      console.error(
+        "現在開催中データ取得エラー:",
+        error
+      );
 
+      alert(
+        "現在開催中の情報を取得できませんでした。時間をおいて再度お試しください。"
+      );
 
-  // データ取得開始
-  loadAppData();
+    });
 
 }
+
 
 
 function openToday() {
