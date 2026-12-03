@@ -582,8 +582,9 @@
    下部ビジュアル画像
 ======================================== */
 
-.-area {
+.visual-area {
   width: 100%;
+  max-width: 100%;
   margin: 0;
   padding: 0;
   overflow: hidden;
@@ -591,12 +592,14 @@
   line-height: 0;
 }
 
-.-image {
+.visual-image {
   display: block;
   width: 100%;
+  max-width: 100%;
   height: auto;
   margin: 0;
   padding: 0;
+  object-fit: contain;
 }
     
   
@@ -2356,8 +2359,7 @@
          下部ビジュアル
     ======================================= -->
 <!-- 下部ビジュアル -->
-<div class="-area">
-
+<div class="visual-area">
   <img
     src="images/visual.webp"
     alt="競輪をもっと楽しく、もっと身近に。"
