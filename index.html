@@ -2057,11 +2057,16 @@
   #resultsPage {
     width: 600px;
     max-width: calc(100% - 32px);
+    height: 100vh;
+    min-height: 100vh;
+    top: 0;
     left: 50%;
     right: auto;
     transform: translateX(-50%);
-    position: relative;
-    z-index: 1;
+    position: fixed;
+    z-index: 9999;
+    overflow-y: auto;
+    background: #ffffff;
   }
 }
 
@@ -4668,6 +4673,8 @@ window.resultsCurrentMonth = targetMonth;
         }
 
         resultsPage.classList.add("active");
+        // 予想実績画面を開くたびに先頭から表示
+        resultsPage.scrollTop = 0;
 
         document.getElementById("resultsMonth").textContent =
   resultsCurrentMonth.getFullYear() + "年" +
@@ -4678,6 +4685,7 @@ window.resultsCurrentMonth = targetMonth;
          */
 
         renderResults();
+        resultsPage.scrollTop = 0;
 
         resultsPage.scrollIntoView({
           behavior: "auto",
