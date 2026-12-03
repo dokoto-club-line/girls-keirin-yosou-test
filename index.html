@@ -2024,6 +2024,48 @@
   }
 }
 
+/* ガールズキャラクターページ：画面右下のトップへ戻るボタン（B：ピンク丸型） */
+.girls-scroll-top-button {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 10001;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  padding: 0 0 5px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #f04b98, #df2478);
+  color: #ffffff;
+  font-family: Arial, sans-serif;
+  font-size: 43px;
+  font-weight: 900;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 9px rgba(190, 35, 105, 0.32), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+  appearance: none;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.girls-scroll-top-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(190, 35, 105, 0.38), inset 0 2px 3px rgba(255, 255, 255, 0.22);
+}
+.girls-scroll-top-button:active {
+  transform: scale(0.94);
+}
+@media (max-width: 600px) {
+  .girls-scroll-top-button {
+    right: 14px;
+    bottom: 18px;
+    width: 52px;
+    height: 52px;
+    font-size: 39px;
+  }
+}
+
 
 /* ========================================
    PC表示：背景画像を左右に表示
@@ -2696,6 +2738,11 @@
 
     </main>
 
+    <button class="girls-scroll-top-button"
+            type="button"
+            aria-label="ページの上部へ戻る"
+            onclick="scrollGirlsCharactersToTop()">↑</button>
+
     <button class="girls-character-back-button"
             type="button"
             onclick="backFromGirlsCharacters()">
@@ -2730,6 +2777,14 @@
       girlsPage.classList.add("active");
       girlsPage.style.display = "block";
       window.scrollTo(0, 0);
+    }
+
+    // ガールズキャラクター画面の最上部へスムーズに戻る
+    function scrollGirlsCharactersToTop() {
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+      });
     }
 
     // ガールズキャラクター画面からトップ画面へ戻る
