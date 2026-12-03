@@ -1902,6 +1902,126 @@
 
 }    
     
+
+/* ガールズキャラクター画面専用スタイル */
+.girls-character-menu-icon {
+  background: #fff2f7;
+  color: #df2878;
+}
+.girls-character-menu-icon svg {
+  width: 76px;
+  height: 76px;
+}
+.girls-characters-page {
+  display: none;
+  padding-bottom: 12px;
+  background: #fff;
+}
+.girls-characters-page .girls-title-image {
+  width: 100%;
+  max-width: 620px;
+  margin: 10px auto;
+  text-align: center;
+  overflow: hidden;
+}
+.girls-characters-page .girls-title-image img {
+  display: block;
+  width: 100%;
+  max-width: 90vw;
+  height: auto;
+  margin: 0 auto;
+}
+.girls-characters-page #girls.character-page {
+  display: block;
+}
+.girls-characters-page .character-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 4px;
+  width: 100%;
+  padding: 0 12px 25px;
+}
+.girls-characters-page .character-card {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+}
+.girls-characters-page .character-placeholder {
+  display: flex;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  min-height: 0;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  padding: 0;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  background: #f3f5f7;
+}
+.girls-characters-page .character-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.girls-characters-page .character-detail {
+  margin-top: 5px;
+  padding: 3px 3px 5px;
+  border-top: 8px solid #e9f8ff;
+}
+.girls-characters-page .character-detail-inner,
+.girls-characters-page .detail-image-placeholder {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.girls-characters-page .detail-image-placeholder img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.girls-character-back-button {
+  display: block;
+  width: calc(100% - 36px);
+  min-height: 60px;
+  margin: 18px;
+  padding: 12px 16px;
+  border: 3px solid #df2878;
+  border-radius: 18px;
+  background: #fff;
+  color: #df2878;
+  font-size: 18px;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 600px) {
+  .girls-characters-page .character-grid {
+    gap: 3px;
+    padding: 0 8px 20px;
+  }
+  .girls-characters-page .character-detail {
+    padding: 6px 0;
+    border-top-width: 4px;
+  }
+  .girls-character-back-button {
+    width: calc(100% - 28px);
+    margin: 14px;
+    font-size: 17px;
+  }
+}
+
 </style>
 
 <!-- Google Analytics 4 -->
@@ -2101,6 +2221,31 @@
           ›
         </div>
 
+      </button>
+
+
+      <!-- ガールズケイリン予想キャラクター -->
+      <button
+        class="menu-item"
+        type="button"
+        onclick="openGirlsCharacters()"
+      >
+        <div class="menu-icon girls-character-menu-icon" aria-hidden="true">
+          <svg viewBox="0 0 100 80" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="currentColor" stroke-width="5"
+               stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="35" cy="25" r="12"/>
+              <circle cx="67" cy="29" r="10"/>
+              <path d="M12 67 C14 48 24 42 35 42 C47 42 56 50 58 67"/>
+              <path d="M55 49 C60 43 68 41 76 45 C85 49 89 57 90 67"/>
+            </g>
+          </svg>
+        </div>
+        <div class="menu-text">
+          <div class="menu-title">ガールズケイリン予想キャラクター</div>
+          <div class="menu-description">ガールズケイリン予想キャラクターをご紹介します</div>
+        </div>
+        <div class="arrow">›</div>
       </button>
 
 
@@ -2378,7 +2523,188 @@
 
 </section>
   
+
+  <!-- ======================================
+       ガールズケイリン予想キャラクター画面
+  ======================================= -->
+  <section id="girlsCharactersPage" class="page girls-characters-page">
+    <header class="girls-character-header">
+      <img src="images/header-banner.png"
+           alt="たちかわ競輪DOKOTOクラブ キャラクター紹介">
+    </header>
+
+    <main id="girls" class="character-page">
+<div class="girls-title-image">
+<img
+  src="images/girls-character-title.png"
+  alt="ガールズケイリン予想キャラクター"
+  style="width:620px !important; max-width:90vw !important; height:auto !important; display:block !important; margin:0 auto !important;"
+>
+</div>
+
+ <div class="character-grid" style="grid-template-columns: repeat(2, 1fr) !important;">
+
+
+  <!-- DOKOりん -->
+  <button
+    class="character-card"
+    data-scroll="dokorin"
+    aria-label="DOKOりんの紹介">
+    <div class="character-placeholder">
+      <img src="images/dokorin.png" alt="DOKOりん">
+    </div>
+  </button>
+
+  <!-- DOKOめぐ -->
+  <button
+    class="character-card"
+    data-scroll="dokomegu"
+    aria-label="DOKOめぐの紹介">
+    <div class="character-placeholder">
+      <img src="images/dokomegu.png" alt="DOKOめぐ">
+    </div>
+  </button>
+
+  <!-- DOKOれお -->
+  <button
+    class="character-card"
+    data-scroll="dokoreo"
+    aria-label="DOKOれおの紹介">
+    <div class="character-placeholder">
+      <img src="images/dokoreo.png" alt="DOKOれお">
+    </div>
+  </button>
+
+  <!-- DOKOなぎ -->
+  <button
+    class="character-card"
+    data-scroll="dokonagi"
+    aria-label="DOKOなぎの紹介">
+    <div class="character-placeholder">
+      <img src="images/dokonagi.png" alt="DOKOなぎ">
+    </div>
+  </button>
+
+</div>
+
+
+<!-- ================================
+     DOKOりん
+================================= -->
+
+<section id="dokorin" class="character-detail">
+  <div class="character-detail-inner">
+    <div class="detail-image-placeholder">
+      <img
+        src="images/dokorin-profile.png"
+        alt="DOKOりんのキャラクター紹介">
+    </div>
+  </div>
+</section>
+
+  <!-- ================================
+     DOKOめぐ 
+================================= -->
+
+<section id="dokomegu" class="character-detail">
+  <div class="character-detail-inner">
+    <div class="detail-image-placeholder">
+      <img
+        src="images/dokomegu-profile.png"
+        alt="DOKOめぐのキャラクター紹介">
+    </div>
+  </div>
+</section>      
+
+        <!-- ================================
+     DOKOれお
+================================= -->
+
+<section id="dokoreo" class="character-detail">
+  <div class="character-detail-inner">
+    <div class="detail-image-placeholder">
+      <img
+        src="images/dokoreo-profile.png"
+        alt="DOKOれおのキャラクター紹介">
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================
+     DOKOなぎ 
+================================= -->
+
+<section id="dokonagi" class="character-detail">
+  <div class="character-detail-inner">
+    <div class="detail-image-placeholder">
+      <img
+        src="images/dokonagi-profile.png"
+        alt="DOKOなぎのキャラクター紹介">
+    </div>
+  </div>
+</section>
+
+                
+
+    </main>
+
+    <button class="girls-character-back-button"
+            type="button"
+            onclick="backFromGirlsCharacters()">
+      ← トップに戻る
+    </button>
+  </section>
+
   <script>
+
+    // ガールズキャラクター画面を開く
+    function openGirlsCharacters() {
+      const topPage = document.getElementById("topPage");
+      const girlsPage = document.getElementById("girlsCharactersPage");
+
+      if (!topPage || !girlsPage) {
+        console.error("ガールズキャラクター画面の要素が見つかりません。");
+        return;
+      }
+
+      if (typeof gtag === "function") {
+        gtag("event", "girls_character_click");
+      }
+
+      // キャラクター画面は .app の外側にあるため、
+      // 空になった .app 自体を非表示にして100vhの空白を防ぐ
+      const app = document.querySelector(".app");
+      if (app) {
+        app.style.display = "none";
+      }
+
+      topPage.style.display = "none";
+      girlsPage.classList.add("active");
+      girlsPage.style.display = "block";
+      window.scrollTo(0, 0);
+    }
+
+    // ガールズキャラクター画面からトップ画面へ戻る
+    function backFromGirlsCharacters() {
+      const topPage = document.getElementById("topPage");
+      const girlsPage = document.getElementById("girlsCharactersPage");
+
+      if (girlsPage) {
+        girlsPage.classList.remove("active");
+        girlsPage.style.display = "none";
+      }
+
+      // トップ画面の .app を元どおり表示
+      const app = document.querySelector(".app");
+      if (app) {
+        app.style.display = "block";
+      }
+      if (topPage) {
+        topPage.style.display = "block";
+      }
+      window.scrollTo(0, 0);
+    }
 
     /*
      * LINEへ戻る
