@@ -3501,155 +3501,188 @@ document.querySelector(".detail-content")
      * ========================================
      */
 
-    function renderDailyPredictions(schedule) {
+    
+function renderDailyPredictions(schedule) {
 
-      const note =
-        document.getElementById("predictionDateNote");
+  const note =
+    document.getElementById("predictionDateNote");
 
-      const list =
-        document.getElementById("predictionList");
+  const list =
+    document.getElementById("predictionList");
 
-      if (!note || !list) {
-        return;
-      }
+  if (!note || !list) return;
 
-      const today = getTodayInJapan();
+  const today = getTodayInJapan();
 
-      /*
-       * 開催期間内なら今日の日付、
-       * 期間外なら開催初日を表示対象にします。
-       */
-      let targetDate = today;
+  let targetDate = today;
 
-      if (today < schedule.startDate) {
-        targetDate = schedule.startDate;
-      }
+  if (today < schedule.startDate) {
+    targetDate = schedule.startDate;
+  }
 
-      if (today > schedule.endDate) {
-        targetDate = schedule.endDate;
-      }
+  if (today > schedule.endDate) {
+    targetDate = schedule.endDate;
+  }
 
-      const targetDateObj = new Date(targetDate + "T00:00:00");
-      const targetWeekday =
-        getJapaneseWeekdayFromDate(targetDateObj);
+  const targetDateObj =
+    new Date(targetDate + "T00:00:00");
 
-      const dateLabel =
-        formatFullJapaneseDate(targetDate, targetWeekday);
+  const targetWeekday =
+    getJapaneseWeekdayFromDate(targetDateObj);
 
-      note.textContent =
-        "※ 表示は" + dateLabel + "の予想です。";
+  const dateLabel =
+    formatFullJapaneseDate(targetDate, targetWeekday);
 
-      const predictions =
-        (window.dailyPredictionsData || [])
-          .filter(function(item) {
+  note.textContent =
+    "※ 表示は" + dateLabel + "の予想です。";
 
-            const itemScheduleId =
-              String(
-                item.scheduleId ??
-                item.id ??
-                ""
-              ).trim().padStart(3, "0");
+  // 対象開催・対象日だけ取得
+  const predictions =
+    (window.dailyPredictionsData || [])
+      .filter(function(item) {
 
-            const targetScheduleId =
-              String(schedule.id)
-                .trim().padStart(3, "0");
+        const itemScheduleId =
+          String(
+            item.scheduleId ??
+            item.id ??
+            item["開催ID"] ??
+            ""
+          ).trim().padStart(3, "0");
 
-            const itemDate =
-              normalizeDateString(
-                item.predictionDate ??
-                item.date ??
-                item.yosobi ??
-                ""
-              );
+        const targetScheduleId =
+          String(schedule.id)
+            .trim().padStart(3, "0");
 
-            return (
-              itemScheduleId === targetScheduleId &&
-              itemDate === targetDate
-            );
-
-          })
-          .sort(function(a, b) {
-
-            return Number(a.raceNumber ?? a.raceNo ?? 0) -
-                   Number(b.raceNumber ?? b.raceNo ?? 0);
-
-          });
-
-      if (!predictions.length) {
-
-        list.innerHTML =
-          '<div class="prediction-empty">' +
-          'この日の予想はまだ公開されていません。' +
-          '</div>';
-
-        return;
-      }
-
-      list.innerHTML =
-        predictions.map(function(item) {
-
-          const raceNumber =
-            item.raceNumber ??
-            item.raceNo ??
-            item.race ??
-            "";
-
-          const raceName =
-            item.raceName ??
-            "";
-
-          const startTime =
-            item.startTime ??
-            item.time ??
-            "";
-
-          const url =
-  item.startListUrl ??
-  item.raceUrl ??
-  item.entryUrl ??
-  item.url ??
-  "";
-
-          return (
-            '<div class="prediction-card">' +
-
-              '<div class="prediction-race">' +
-                escapeHtml(raceNumber) + 'R' +
-              '</div>' +
-
-              '<div class="prediction-info">' +
-
-                '<div class="prediction-name">' +
-                  escapeHtml(raceName) +
-                '</div>' +
-
-                '<div class="prediction-time">' +
-                  (startTime
-                    ? '発走 ' + escapeHtml(startTime)
-                    : '') +
-                '</div>' +
-
-              '</div>' +
-
-              '<button ' +
-                'class="prediction-button" ' +
-                'type="button" ' +
-                'data-schedule-id="' + escapeHtml(schedule.id) + '" ' +
-                'data-prediction-date="' + escapeHtml(targetDate) + '" ' +
-                'data-race-number="' + escapeHtml(raceNumber) + '"' +
-                '>' +
-                '予想を見る ›' +
-              '</button>' +
-
-            '</div>'
+        const itemDate =
+          normalizeDateString(
+            item.predictionDate ??
+            item.date ??
+            item.yosobi ??
+            item["予想日"] ??
+            ""
           );
 
-        }).join("");
+        return (
+          itemScheduleId === targetScheduleId &&
+          itemDate === targetDate
+        );
 
+      });
+
+  if (!predictions.length) {
+
+    list.innerHTML =
+      '<div class="prediction-empty">' +
+      'この日の予想はまだ公開されていません。' +
+      '</div>';
+
+    return;
+  }
+
+  // レース番号ごとに4キャラクターの行をまとめる
+  const raceGroups = new Map();
+
+  predictions.forEach(function(item) {
+
+    const raceNumber =
+      String(
+        item.raceNumber ??
+        item.raceNo ??
+        item.race ??
+        item["レース番号"] ??
+        ""
+      ).trim();
+
+    if (!raceGroups.has(raceNumber)) {
+      raceGroups.set(raceNumber, []);
     }
 
-    
-function renderTodayPredictions(predictions) {
+    raceGroups.get(raceNumber).push(item);
+
+  });
+
+  // レース番号順に並べる
+  const sortedRaces =
+    Array.from(raceGroups.entries())
+      .sort(function(a, b) {
+        return Number(a[0]) - Number(b[0]);
+      });
+
+  // 1レースにつきカード1枚
+  list.innerHTML =
+    sortedRaces.map(function(raceGroup) {
+
+      const raceNumber = raceGroup[0];
+      const raceRows = raceGroup[1];
+
+      // 同じレースの先頭行から共通情報を取得
+      const item = raceRows[0];
+
+      const raceName =
+        item.raceName ??
+        item.name ??
+        item["レース名"] ??
+        "";
+
+      const startTime =
+        item.startTime ??
+        item.time ??
+        item["発走時刻"] ??
+        "";
+
+      const url =
+        item.startListUrl ??
+        item.raceUrl ??
+        item.entryUrl ??
+        item.url ??
+        item["出走表URL"] ??
+        "";
+
+      return (
+
+        '<div class="prediction-card">' +
+
+          '<div class="prediction-race">' +
+            escapeHtml(raceNumber) + 'R' +
+          '</div>' +
+
+          '<div class="prediction-info">' +
+
+            '<div class="prediction-name">' +
+              escapeHtml(raceName) +
+            '</div>' +
+
+            '<div class="prediction-time">' +
+              (
+                startTime
+                  ? '発走 ' + escapeHtml(startTime)
+                  : ''
+              ) +
+            '</div>' +
+
+          '</div>' +
+
+          '<button ' +
+            'class="prediction-button" ' +
+            'type="button" ' +
+            'data-schedule-id="' +
+              escapeHtml(schedule.id) + '" ' +
+            'data-prediction-date="' +
+              escapeHtml(targetDate) + '" ' +
+            'data-race-number="' +
+              escapeHtml(raceNumber) + '"' +
+          '>' +
+            '予想を見る ›' +
+          '</button>' +
+
+        '</div>'
+
+      );
+
+    }).join("");
+
+}
+
 
   const list = document.getElementById("todayPredictionList");
   const dateElement = document.getElementById("todayHeaderDate");
