@@ -3648,114 +3648,296 @@ document.querySelector(".detail-content")
 
     }
 
-    function renderTodayPredictions(predictions) {
-      const list = document.getElementById("todayPredictionList");
-      const dateElement = document.getElementById("todayHeaderDate");
-      if (!list) return;
+    
+function renderTodayPredictions(predictions) {
 
-      const today = getTodayInJapan();
-      if (dateElement) {
-        const d = new Date(today + "T00:00:00");
-        dateElement.textContent = formatJapaneseDate(today, getJapaneseWeekdayFromDate(d));
+  const list = document.getElementById("todayPredictionList");
+  const dateElement = document.getElementById("todayHeaderDate");
+
+  if (!list) return;
+
+  const today = getTodayInJapan();
+
+  if (dateElement) {
+    const d = new Date(today + "T00:00:00");
+    dateElement.textContent =
+      formatJapaneseDate(today, getJapaneseWeekdayFromDate(d));
+  }
+
+  if (!Array.isArray(predictions) || !predictions.length) {
+    list.innerHTML =
+      '<div class="today-empty">本日の予想はまだ公開されていません。</div>';
+    return;
+  }
+
+  const characters = [
+    { name: "DOKOりん", color: "#e91e78", bg: "#fff0f6", border: "#f7b4d2" },
+    { name: "DOKOめぐ", color: "#f39800", bg: "#fff7e8", border: "#ffd98a" },
+    { name: "DOKOれお", color: "#1685e8", bg: "#eef7ff", border: "#acd7ff" },
+    { name: "DOKOなぎ", color: "#a323bd", bg: "#fbf0ff", border: "#e3b7f2" }
+  ];
+
+  function getCharacterName(item) {
+    return String(
+      item["キャラクター名"] ??
+      item.characterName ??
+      item.character ??
+      item.character_name ??
+      ""
+    ).trim();
+  }
+
+  function getValue(item, keys) {
+    for (const key of keys) {
+      if (item[key] !== undefined && item[key] !== null) {
+        return String(item[key]).trim();
       }
+    }
+    return "";
+  }
 
-      if (!Array.isArray(predictions) || !predictions.length) {
-        list.innerHTML = '<div class="today-empty">本日の予想はまだ公開されていません。</div>';
-        return;
-      }
+  function getScheduleId(item) {
+    return String(item.scheduleId ?? item.id ?? item["開催ID"] ?? "")
+      .trim().padStart(3, "0");
+  }
 
-      const characters = [
-        { key:"rinn", name:"DOKOりん", color:"#e91e78", bg:"#fff0f6", border:"#f7b4d2", honmei:["honmei","main"], taikou:["taikou","second"], ana:["ana","third"] },
-        { key:"meg", name:"DOKOめぐ", color:"#f39800", bg:"#fff7e8", border:"#ffd98a", honmei:["megHonmei","dokoMegHonmei","honmeiMeg"], taikou:["megTaikou","dokoMegTaikou","taikouMeg"], ana:["megAna","dokoMegAna","anaMeg"] },
-        { key:"reo", name:"DOKOれお", color:"#1685e8", bg:"#eef7ff", border:"#acd7ff", honmei:["reoHonmei","dokoReoHonmei","honmeiReo"], taikou:["reoTaikou","dokoReoTaikou","taikouReo"], ana:["reoAna","dokoReoAna","anaReo"] },
-        { key:"nagi", name:"DOKOなぎ", color:"#a323bd", bg:"#fbf0ff", border:"#e3b7f2", honmei:["nagiHonmei","dokoNagiHonmei","honmeiNagi"], taikou:["nagiTaikou","dokoNagiTaikou","taikouNagi"], ana:["nagiAna","dokoNagiAna","anaNagi"] }
-      ];
+  function getRaceNumber(item) {
+    return String(
+      item.raceNumber ?? item.raceNo ?? item.race ?? item["レース番号"] ?? ""
+    ).trim();
+  }
 
-      function valueOf(item, keys) {
-        for (const key of keys) {
-          if (item[key] !== undefined && item[key] !== null) return String(item[key]).trim();
-        }
-        return "";
-      }
-      function esc(value) { return escapeHtml(String(value ?? "")); }
-      function scheduleIdOf(item) {
-        return String(item.scheduleId ?? item.id ?? "").trim().padStart(3,"0");
-      }
-      function raceNoOf(item) { return Number(item.raceNumber ?? item.raceNo ?? item.race ?? 0); }
+  // 開催ごとにまとめる
+  const groups = new Map();
 
-      // 開催IDごとにまとめる。開催内のレースは番号順。
-      const groups = new Map();
-      predictions.slice().forEach(item => {
-        const sid = scheduleIdOf(item);
-        if (!groups.has(sid)) groups.set(sid, []);
-        groups.get(sid).push(item);
+  predictions.forEach(function(item) {
+    const sid = getScheduleId(item);
+
+    if (!groups.has(sid)) {
+      groups.set(sid, []);
+    }
+
+    groups.get(sid).push(item);
+  });
+
+  const scheduleOrder =
+    (window.scheduleData || []).map(function(s) {
+      return String(s.id ?? "").trim().padStart(3, "0");
+    });
+
+  const sortedGroups =
+    Array.from(groups.entries()).sort(function(a, b) {
+      const ai = scheduleOrder.indexOf(a[0]);
+      const bi = scheduleOrder.indexOf(b[0]);
+
+      if (ai >= 0 && bi >= 0) return ai - bi;
+      if (ai >= 0) return -1;
+      if (bi >= 0) return 1;
+
+      return a[0].localeCompare(b[0]);
+    });
+
+  const html = sortedGroups.map(function(group, groupIndex) {
+
+    const sid = group[0];
+    const rows = group[1];
+
+    const schedule =
+      (window.scheduleData || []).find(function(s) {
+        return String(s.id ?? "").trim().padStart(3, "0") === sid;
       });
 
-      const scheduleOrder = (window.scheduleData || []).map(s => String(s.id ?? "").trim().padStart(3,"0"));
-      const sortedGroups = Array.from(groups.entries()).sort((a,b) => {
-        const ai = scheduleOrder.indexOf(a[0]);
-        const bi = scheduleOrder.indexOf(b[0]);
-        if (ai >= 0 && bi >= 0) return ai - bi;
-        if (ai >= 0) return -1;
-        if (bi >= 0) return 1;
-        return a[0].localeCompare(b[0]);
+    const venue = schedule
+      ? (schedule.venueText || schedule.venue || schedule.name || "開催")
+      : "開催";
+
+    const grade = schedule
+      ? (schedule.gradeText || schedule.grade || schedule.className || "")
+      : "";
+
+    const eventTitle =
+      String(venue).includes(String(grade)) || !grade
+        ? venue
+        : venue + "（" + grade + "）";
+
+    // レース番号ごとにまとめる
+    const raceGroups = new Map();
+
+    rows.forEach(function(item) {
+      const raceNo = getRaceNumber(item);
+
+      if (!raceGroups.has(raceNo)) {
+        raceGroups.set(raceNo, []);
+      }
+
+      raceGroups.get(raceNo).push(item);
+    });
+
+    const sortedRaces =
+      Array.from(raceGroups.entries()).sort(function(a, b) {
+        return Number(a[0]) - Number(b[0]);
       });
 
-      const html = sortedGroups.map(([sid, races], groupIndex) => {
-        const schedule = (window.scheduleData || []).find(s => String(s.id ?? "").trim().padStart(3,"0") === sid);
-        const venue = schedule ? (schedule.venueText || schedule.venue || schedule.name || "開催") : "開催";
-        const grade = schedule ? (schedule.gradeText || schedule.grade || schedule.className || "") : "";
-        const eventTitle = String(venue).includes(String(grade)) || !grade ? venue : venue + "（" + grade + "）";
-        const sortedRaces = races.slice().sort((a,b) => raceNoOf(a) - raceNoOf(b));
+    const raceHtml = sortedRaces.map(function(raceGroup) {
 
-        const raceHtml = sortedRaces.map(item => {
-          const raceNumber = String(item.raceNumber ?? item.raceNo ?? item.race ?? "").trim();
-          const raceName = item.raceName ?? item.name ?? "";
-          const startTime = item.startTime ?? item.time ?? "";
-          const url = item.startListUrl ?? item.raceUrl ?? item.entryUrl ?? item.url ?? "";
+      const raceNumber = raceGroup[0];
+      const raceRows = raceGroup[1];
 
-          const characterCards = characters.map(ch => {
-            const honmei = valueOf(item, ch.honmei);
-            const taikou = valueOf(item, ch.taikou);
-            const ana = valueOf(item, ch.ana);
-            const hasPrediction = Boolean(honmei || taikou || ana);
-            const style = '--char-color:' + ch.color + ';--char-bg:' + ch.bg + ';--char-border:' + ch.border + ';';
+      const firstRow = raceRows[0];
 
-            const picks = hasPrediction
-              ? '<div class="today-character-picks">' +
-                  '<div class="today-pick-row"><span class="today-pick-mark" style="color:#e91e78">◎</span><span>本命</span><span class="today-pick-value">' + esc(honmei || "なし") + '</span></div>' +
-                  '<div class="today-pick-row"><span class="today-pick-mark" style="color:#e91e78">○</span><span>対抗</span><span class="today-pick-value">' + esc(taikou || "なし") + '</span></div>' +
-                  '<div class="today-pick-row"><span class="today-pick-mark" style="color:#111">▲</span><span>穴</span><span class="today-pick-value">' + esc(ana || "なし") + '</span></div>' +
-                '</div>'
-              : '<div class="today-no-prediction"><strong>予想なし</strong><span>本日の予想はありません</span></div>';
+      const raceName =
+        firstRow.raceName ?? firstRow.name ?? firstRow["レース名"] ?? "";
 
-            return '<div class="today-character-card" style="' + style + '">' +
-              '<div class="today-character-profile">' +
-                '<div class="today-character-image-placeholder">画像枠</div>' +
-                '<div><div class="today-character-name">' + ch.name + '</div><div class="today-character-tag">本日の予想</div></div>' +
-              '</div>' + picks +
-            '</div>';
-          }).join("");
+      const startTime =
+        firstRow.startTime ?? firstRow.time ?? firstRow["発走時刻"] ?? "";
 
-          // 4人全員が未入力の場合も、4人の「予想なし」カードを表示する。
-          return '<section class="today-race-block">' +
-            '<div class="today-race-header">' +
-              '<div class="today-race-number">' + esc(raceNumber) + 'R</div>' +
-              '<div class="today-race-info"><span class="today-race-name">' + esc(raceName || "ガールズ予選") + '</span></div>' +
-              '<div class="today-start-time">' + (startTime ? '発走 ' + esc(startTime) : '') + '</div>' +
-            '</div>' + characterCards +
-            (url ? '<a class="today-start-list-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer"><span class="today-external-icon">↗</span><span>' + esc(raceNumber) + 'Rの出走表はこちら</span><span class="today-link-arrow">›</span></a>' : '') +
-          '</section>';
-        }).join("");
+      const url =
+        firstRow.startListUrl ??
+        firstRow.raceUrl ??
+        firstRow.entryUrl ??
+        firstRow.url ??
+        firstRow["出走表URL"] ??
+        "";
 
-        return '<details class="today-event-group" ' + (groupIndex === 0 ? 'open' : '') + '>' +
-          '<summary class="today-event-summary">' + esc(eventTitle) + '</summary>' +
-          '<div class="today-event-races">' + raceHtml + '</div>' +
-        '</details>';
+      // キャラクター名で該当行を取得
+      const characterCards = characters.map(function(ch) {
+
+        const characterRow =
+          raceRows.find(function(row) {
+            return getCharacterName(row) === ch.name;
+          });
+
+        const honmei = characterRow
+          ? getValue(characterRow, ["honmei", "main", "honmeiText", "本命"])
+          : "";
+
+        const taikou = characterRow
+          ? getValue(characterRow, ["taikou", "second", "taikouText", "対抗"])
+          : "";
+
+        const ana = characterRow
+          ? getValue(characterRow, ["ana", "third", "anaText", "穴"])
+          : "";
+
+        const hasPrediction = Boolean(honmei || taikou || ana);
+
+        const style =
+          "--char-color:" + ch.color + ";" +
+          "--char-bg:" + ch.bg + ";" +
+          "--char-border:" + ch.border + ";";
+
+        const picks = hasPrediction
+          ? (
+              '<div class="today-character-picks">' +
+
+                '<div class="today-pick-row">' +
+                  '<span class="today-pick-mark" style="color:#e91e78">◎</span>' +
+                  '<span>本命</span>' +
+                  '<span class="today-pick-value">' +
+                    escapeHtml(honmei || "なし") +
+                  '</span>' +
+                '</div>' +
+
+                '<div class="today-pick-row">' +
+                  '<span class="today-pick-mark" style="color:#e91e78">○</span>' +
+                  '<span>対抗</span>' +
+                  '<span class="today-pick-value">' +
+                    escapeHtml(taikou || "なし") +
+                  '</span>' +
+                '</div>' +
+
+                '<div class="today-pick-row">' +
+                  '<span class="today-pick-mark" style="color:#111">▲</span>' +
+                  '<span>穴</span>' +
+                  '<span class="today-pick-value">' +
+                    escapeHtml(ana || "なし") +
+                  '</span>' +
+                '</div>' +
+
+              '</div>'
+            )
+          : (
+              '<div class="today-no-prediction">' +
+                '<strong>予想なし</strong>' +
+                '<span>本日の予想はありません</span>' +
+              '</div>'
+            );
+
+        return (
+          '<div class="today-character-card" style="' + style + '">' +
+
+            '<div class="today-character-profile">' +
+              '<div class="today-character-image-placeholder">画像枠</div>' +
+              '<div>' +
+                '<div class="today-character-name">' + ch.name + '</div>' +
+                '<div class="today-character-tag">本日の予想</div>' +
+              '</div>' +
+            '</div>' +
+
+            picks +
+
+          '</div>'
+        );
       }).join("");
 
-      list.innerHTML = html || '<div class="today-empty">本日の予想はまだ公開されていません。</div>';
-    }
+      return (
+        '<section class="today-race-block">' +
+
+          '<div class="today-race-header">' +
+            '<div class="today-race-number">' +
+              escapeHtml(raceNumber) + 'R' +
+            '</div>' +
+            '<div class="today-race-info">' +
+              '<span class="today-race-name">' +
+                escapeHtml(raceName || "ガールズ予選") +
+              '</span>' +
+            '</div>' +
+            '<div class="today-start-time">' +
+              (startTime ? '発走 ' + escapeHtml(startTime) : '') +
+            '</div>' +
+          '</div>' +
+
+          characterCards +
+
+          (
+            url
+              ? (
+                  '<a class="today-start-list-link" href="' +
+                    escapeHtml(url) +
+                    '" target="_blank" rel="noopener noreferrer">' +
+                    '<span class="today-external-icon">↗</span>' +
+                    '<span>' + escapeHtml(raceNumber) +
+                    'Rの出走表はこちら</span>' +
+                    '<span class="today-link-arrow">›</span>' +
+                  '</a>'
+                )
+              : ''
+          ) +
+
+        '</section>'
+      );
+
+    }).join("");
+
+    return (
+      '<details class="today-event-group" ' +
+        (groupIndex === 0 ? 'open' : '') +
+      '>' +
+        '<summary class="today-event-summary">' +
+          escapeHtml(eventTitle) +
+        '</summary>' +
+        '<div class="today-event-races">' +
+          raceHtml +
+        '</div>' +
+      '</details>'
+    );
+
+  }).join("");
+
+  list.innerHTML =
+    html ||
+    '<div class="today-empty">本日の予想はまだ公開されていません。</div>';
+}
 
     function openPredictionDetail(scheduleId, predictionDate, raceNumber) {
 
