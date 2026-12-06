@@ -4087,285 +4087,186 @@ gtag('event', 'start_list_click', {
    
 function renderPredictionDetail(schedule, targetDate, selectedRaceNumber) {
 
-  const list =
-    document.getElementById("predictionDetailList");
-
+  const list = document.getElementById("predictionDetailList");
   if (!list) return;
 
-  const targetScheduleId =
-    String(schedule.id)
-      .trim()
-      .padStart(3, "0");
+  const targetScheduleId = String(schedule.id).trim().padStart(3, "0");
 
-  // 開催ID・予想日・選択レースで絞り込み
-  let predictions =
-    (window.dailyPredictionsData || [])
-      .filter(function(item) {
+  let predictions = (window.dailyPredictionsData || []).filter(function(item) {
+    const itemScheduleId = String(item.scheduleId ?? item.id ?? "").trim().padStart(3, "0");
+    const itemDate = normalizeDateString(
+      item.predictionDate ?? item.date ?? item.yosobi ?? ""
+    );
+    const itemRaceNumber = String(
+      item.raceNumber ?? item.raceNo ?? item.race ?? ""
+    ).trim();
+    const selectedRace = String(selectedRaceNumber ?? "").trim();
 
-        const itemScheduleId =
-          String(item.scheduleId ?? item.id ?? "")
-            .trim()
-            .padStart(3, "0");
-
-        const itemDate =
-          normalizeDateString(
-            item.predictionDate ??
-            item.date ??
-            item.yosobi ??
-            ""
-          );
-
-        const itemRaceNumber =
-          String(
-            item.raceNumber ??
-            item.raceNo ??
-            item.race ??
-            ""
-          ).trim();
-
-        const selectedRace =
-          String(selectedRaceNumber ?? "").trim();
-
-        return (
-          itemScheduleId === targetScheduleId &&
-          itemDate === targetDate &&
-          (
-            selectedRace === "" ||
-            itemRaceNumber === selectedRace
-          )
-        );
-      });
-
-  // レース番号順
-  predictions.sort(function(a, b) {
-    return Number(a.raceNumber ?? a.raceNo ?? a.race ?? 0) -
-           Number(b.raceNumber ?? b.raceNo ?? b.race ?? 0);
+    return itemScheduleId === targetScheduleId &&
+      itemDate === targetDate &&
+      (selectedRace === "" || itemRaceNumber === selectedRace);
   });
 
-  // データがない場合
+  predictions.sort(function(a, b) {
+    return Number(a.raceNumber ?? a.raceNo ?? a.race ?? 0) -
+      Number(b.raceNumber ?? b.raceNo ?? b.race ?? 0);
+  });
+
   if (!predictions.length) {
     list.innerHTML =
-      '<div class="prediction-detail-empty">' +
-      'このレースの予想はまだ公開されていません。' +
-      '</div>';
+      '<div class="prediction-detail-empty">このレースの予想はまだ公開されていません。</div>';
     return;
   }
 
-  // キャラクター設定
   const characters = [
-    {
-      name: "DOKOりん",
-      color: "#e91e78",
-      bg: "#fff0f6",
-      border: "#f7b4d2",
-      honmei: ["honmei", "main", "honmeiText"],
-      taikou: ["taikou", "second", "taikouText"],
-      ana: ["ana", "third", "anaText"]
-    },
-    {
-      name: "DOKOめぐ",
-      color: "#f39800",
-      bg: "#fff7e8",
-      border: "#ffd98a",
+    { name: "DOKOりん", color: "#e91e78", bg: "#fff0f6", border: "#f7b4d2",
+      honmei: ["honmei", "main", "honmeiText", "本命"],
+      taikou: ["taikou", "second", "taikouText", "対抗"],
+      ana: ["ana", "third", "anaText", "穴"] },
+    { name: "DOKOめぐ", color: "#f39800", bg: "#fff7e8", border: "#ffd98a",
       honmei: ["megHonmei", "dokoMegHonmei", "honmeiMeg"],
       taikou: ["megTaikou", "dokoMegTaikou", "taikouMeg"],
-      ana: ["megAna", "dokoMegAna", "anaMeg"]
-    },
-    {
-      name: "DOKOれお",
-      color: "#1685e8",
-      bg: "#eef7ff",
-      border: "#acd7ff",
+      ana: ["megAna", "dokoMegAna", "anaMeg"] },
+    { name: "DOKOれお", color: "#1685e8", bg: "#eef7ff", border: "#acd7ff",
       honmei: ["reoHonmei", "dokoReoHonmei", "honmeiReo"],
       taikou: ["reoTaikou", "dokoReoTaikou", "taikouReo"],
-      ana: ["reoAna", "dokoReoAna", "anaReo"]
-    },
-    {
-      name: "DOKOなぎ",
-      color: "#a323bd",
-      bg: "#fbf0ff",
-      border: "#e3b7f2",
+      ana: ["reoAna", "dokoReoAna", "anaReo"] },
+    { name: "DOKOなぎ", color: "#a323bd", bg: "#fbf0ff", border: "#e3b7f2",
       honmei: ["nagiHonmei", "dokoNagiHonmei", "honmeiNagi"],
       taikou: ["nagiTaikou", "dokoNagiTaikou", "taikouNagi"],
-      ana: ["nagiAna", "dokoNagiAna", "anaNagi"]
-    }
+      ana: ["nagiAna", "dokoNagiAna", "anaNagi"] }
   ];
 
   function getValue(item, keys) {
+    if (!item) return "";
     for (const key of keys) {
       if (item[key] !== undefined && item[key] !== null) {
-        return String(item[key]).trim();
+        const value = String(item[key]).trim();
+        if (value !== "") return value;
       }
     }
     return "";
   }
 
-  function renderCharacter(item, ch) {
-
-    const honmei = getValue(item, ch.honmei);
-    const taikou = getValue(item, ch.taikou);
-    const ana = getValue(item, ch.ana);
-
-    const hasPrediction =
-      Boolean(honmei || taikou || ana);
-
-    const style =
-      "--char-color:" + ch.color + ";" +
-      "--char-bg:" + ch.bg + ";" +
-      "--char-border:" + ch.border + ";";
-
-    const rows = hasPrediction
-      ? (
-          '<div class="prediction-values" style="' + style + '">' +
-
-            '<div class="prediction-value-row">' +
-              '<div class="prediction-mark main">◎</div>' +
-              '<div class="prediction-label">本命</div>' +
-              '<div class="prediction-number">' +
-                escapeHtml(honmei || "なし") +
-              '</div>' +
-            '</div>' +
-
-            '<div class="prediction-value-row">' +
-              '<div class="prediction-mark second">○</div>' +
-              '<div class="prediction-label">対抗</div>' +
-              '<div class="prediction-number">' +
-                escapeHtml(taikou || "なし") +
-              '</div>' +
-            '</div>' +
-
-            '<div class="prediction-value-row">' +
-              '<div class="prediction-mark third">▲</div>' +
-              '<div class="prediction-label">穴</div>' +
-              '<div class="prediction-number">' +
-                escapeHtml(ana || "なし") +
-              '</div>' +
-            '</div>' +
-
-          '</div>'
-        )
-      : (
-          '<div class="prediction-values" style="' + style + '">' +
-            '<div class="prediction-detail-empty">' +
-              'このキャラクターの予想はありません。' +
-            '</div>' +
-          '</div>'
-        );
-
-    return (
-      '<section style="' +
-        'margin-bottom:12px;' +
-        'padding:10px;' +
-        'border:1px solid ' + ch.border + ';' +
-        'border-radius:10px;' +
-        'background:' + ch.bg + ';">' +
-
-        '<div style="' +
-          'margin-bottom:8px;' +
-          'color:' + ch.color + ';' +
-          'font-size:16px;' +
-          'font-weight:900;">' +
-          ch.name +
-        '</div>' +
-
-        rows +
-
-      '</section>'
-    );
+  function getCharacterName(item) {
+    return String(
+      item["キャラクター名"] ??
+      item.characterName ??
+      item.character ??
+      item.character_name ??
+      ""
+    ).trim();
   }
 
-  // レースカード
-  list.innerHTML =
-    predictions.map(function(item) {
+  // 同じレース番号のデータを1つのカードにまとめる
+  const raceGroups = new Map();
+  predictions.forEach(function(item) {
+    const raceNo = String(item.raceNumber ?? item.raceNo ?? item.race ?? "").trim();
+    if (!raceGroups.has(raceNo)) raceGroups.set(raceNo, []);
+    raceGroups.get(raceNo).push(item);
+  });
 
-      const raceNumber =
-        item.raceNumber ??
-        item.raceNo ??
-        item.race ??
-        "";
+  list.innerHTML = Array.from(raceGroups.entries()).map(function(group) {
+    const raceNumber = group[0];
+    const raceRows = group[1];
+    const firstRow = raceRows[0];
 
-      const raceName =
-        item.raceName ??
-        item.name ??
-        "";
+    const raceName = firstRow.raceName ?? firstRow.name ?? firstRow["レース名"] ?? "";
+    const startTime = firstRow.startTime ?? firstRow.time ?? firstRow["発走時刻"] ?? "";
+    const url = firstRow.startListUrl ?? firstRow.raceUrl ??
+      firstRow.entryUrl ?? firstRow.url ?? firstRow["出走表URL"] ?? "";
 
-      const startTime =
-        item.startTime ??
-        item.time ??
-        "";
+    const hasCharacterRows = raceRows.some(function(row) {
+      return getCharacterName(row) !== "";
+    });
 
-      const url =
-        item.startListUrl ??
-        item.raceUrl ??
-        item.entryUrl ??
-        item.url ??
-        "";
+    const characterHtml = characters.map(function(ch) {
+      const characterRow = hasCharacterRows
+        ? raceRows.find(function(row) {
+            return getCharacterName(row) === ch.name;
+          })
+        : firstRow;
 
-      const characterHtml =
-        characters.map(function(ch) {
-          return renderCharacter(item, ch);
-        }).join("");
+      // キャラクター別の行形式なら共通項目、横持ち形式ならキャラクター別項目を読む
+      const useGenericFields = hasCharacterRows;
+      const honmei = getValue(characterRow,
+        useGenericFields ? ["honmei", "main", "honmeiText", "本命"] : ch.honmei);
+      const taikou = getValue(characterRow,
+        useGenericFields ? ["taikou", "second", "taikouText", "対抗"] : ch.taikou);
+      const ana = getValue(characterRow,
+        useGenericFields ? ["ana", "third", "anaText", "穴"] : ch.ana);
+
+      const style = "--char-color:" + ch.color + ";" +
+        "--char-bg:" + ch.bg + ";" +
+        "--char-border:" + ch.border + ";";
+
+      const rows = (honmei || taikou || ana)
+        ? (
+            '<div class="prediction-values" style="' + style + '">' +
+              '<div class="prediction-value-row">' +
+                '<div class="prediction-mark main">◎</div>' +
+                '<div class="prediction-label">本命</div>' +
+                '<div class="prediction-number">' + escapeHtml(honmei || "なし") + '</div>' +
+              '</div>' +
+              '<div class="prediction-value-row">' +
+                '<div class="prediction-mark second">○</div>' +
+                '<div class="prediction-label">対抗</div>' +
+                '<div class="prediction-number">' + escapeHtml(taikou || "なし") + '</div>' +
+              '</div>' +
+              '<div class="prediction-value-row">' +
+                '<div class="prediction-mark third">▲</div>' +
+                '<div class="prediction-label">穴</div>' +
+                '<div class="prediction-number">' + escapeHtml(ana || "なし") + '</div>' +
+              '</div>' +
+            '</div>'
+          )
+        : (
+            '<div class="prediction-values" style="' + style + '">' +
+              '<div class="prediction-detail-empty">このキャラクターの予想はありません。</div>' +
+            '</div>'
+          );
 
       return (
-
-        '<article class="prediction-detail-card">' +
-
-          '<div class="prediction-detail-race-head">' +
-
-            '<div class="prediction-detail-race-number">' +
-              escapeHtml(raceNumber) + 'R' +
-            '</div>' +
-
-            '<div class="prediction-detail-race-info">' +
-
-              '<div class="prediction-detail-race-name">' +
-                escapeHtml(raceName) +
-              '</div>' +
-
-              '<div class="prediction-detail-race-time">' +
-                (
-                  startTime
-                    ? '発走 ' + escapeHtml(startTime)
-                    : ''
-                ) +
-              '</div>' +
-
-            '</div>' +
-
-          '</div>' +
-
-          characterHtml +
-
-          (
-            url
-              ? (
-                  '<a class="start-list-link" href="' +
-                    escapeHtml(url) +
-                    '" target="_blank" rel="noopener noreferrer">' +
-
-                    '<span class="external-icon">↗</span>' +
-
-                    '<span>' +
-                      escapeHtml(raceNumber) +
-                      'R の出走表はこちら' +
-                    '</span>' +
-
-                    '<span class="link-arrow">›</span>' +
-
-                  '</a>'
-                )
-              : ''
-          ) +
-
-        '</article>'
+        '<section style="margin-bottom:12px;padding:10px;border:1px solid ' +
+          ch.border + ';border-radius:10px;background:' + ch.bg + ';">' +
+          '<div style="margin-bottom:8px;color:' + ch.color +
+            ';font-size:16px;font-weight:900;">' + ch.name + '</div>' +
+          rows +
+        '</section>'
       );
-
     }).join("");
 
+    return (
+      '<article class="prediction-detail-card">' +
+        '<div class="prediction-detail-race-head">' +
+          '<div class="prediction-detail-race-number">' +
+            escapeHtml(raceNumber) + 'R' +
+          '</div>' +
+          '<div class="prediction-detail-race-info">' +
+            '<div class="prediction-detail-race-name">' +
+              escapeHtml(raceName || "ガールズ予選") +
+            '</div>' +
+            '<div class="prediction-detail-race-time">' +
+              (startTime ? '発走 ' + escapeHtml(startTime) : '') +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+        characterHtml +
+        (url
+          ? '<a class="start-list-link" href="' + escapeHtml(url) +
+              '" target="_blank" rel="noopener noreferrer">' +
+              '<span class="external-icon">↗</span>' +
+              '<span>' + escapeHtml(raceNumber) + 'R の出走表はこちら</span>' +
+              '<span class="link-arrow">›</span>' +
+            '</a>'
+          : '') +
+      '</article>'
+    );
+  }).join("");
 }
 
 
-    function backFromPredictionDetail() {
+function backFromPredictionDetail() {
 
   document
     .getElementById("predictionDetailPage")
