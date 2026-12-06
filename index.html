@@ -2818,6 +2818,14 @@
     <button
       class="detail-back-button"
       type="button"
+      onclick="backToScheduleFromDetail()"
+    >
+      ← 予想スケジュールに戻る
+    </button>
+
+    <button
+      class="detail-back-button"
+      type="button"
       onclick="backToTop()"
     >
       ← トップに戻る
@@ -2870,6 +2878,16 @@
     </div>
 
   </main>
+
+  <button
+    id="prediction-detail-back-button"
+    class="prediction-detail-back-button"
+    type="button"
+    onclick="backToEventDetailFromPredictionDetail()"
+    style="display:none;"
+  >
+    ← 開催詳細に戻る
+  </button>
 
   <button
     id="prediction-current-back-button"
@@ -3884,6 +3902,27 @@ document.querySelector(".detail-content")
 
 
     /*
+     * 開催詳細 → 予想スケジュール
+     * TOPメニューではなく、スケジュール一覧を再表示する
+     */
+    function backToScheduleFromDetail() {
+
+      document.getElementById("detailPage").classList.remove("active");
+
+      const app = document.querySelector(".app");
+      if (app) {
+        app.style.display = "block";
+      }
+
+      document.getElementById("topPage").style.display = "none";
+      document.getElementById("schedulePage").classList.add("active");
+
+      window.scrollTo(0, 0);
+
+    }
+
+
+    /*
      * 開催詳細 → トップ
      */
 
@@ -4399,11 +4438,21 @@ function renderTodayPredictions(predictions) {
         window.predictionReturnToCurrent =
           document.getElementById("currentInfoPage").classList.contains("active");
 
+        window.predictionReturnToEventDetail =
+          document.getElementById("detailPage").classList.contains("active");
+
         const currentBackButton =
           document.getElementById("prediction-current-back-button");
         if (currentBackButton) {
           currentBackButton.style.display =
             window.predictionReturnToCurrent ? "block" : "none";
+        }
+
+        const eventDetailBackButton =
+          document.getElementById("prediction-detail-back-button");
+        if (eventDetailBackButton) {
+          eventDetailBackButton.style.display =
+            window.predictionReturnToEventDetail ? "block" : "none";
         }
 
         document.getElementById("topPage").style.display = "none";
@@ -4614,6 +4663,18 @@ function renderPredictionDetail(schedule, targetDate, selectedRaceNumber) {
       (url?'<a class="start-list-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><span class="external-icon">↗</span><span>'+escapeHtml(raceNumber)+'R の出走表はこちら</span><span class="link-arrow">›</span></a>':'')+
       '</article>';
   }).join("");
+}
+
+
+function backToEventDetailFromPredictionDetail() {
+  const predictionPage = document.getElementById("predictionDetailPage");
+  const eventDetailPage = document.getElementById("detailPage");
+
+  if (predictionPage) predictionPage.classList.remove("active");
+  if (eventDetailPage) eventDetailPage.classList.add("active");
+
+  window.predictionReturnToEventDetail = false;
+  window.scrollTo(0, 0);
 }
 
 
