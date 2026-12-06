@@ -4808,9 +4808,6 @@ function renderCurrentInfoPage(currentSchedules, today) {
                 '<span class="current-race-published">予想公開中</span>' +
                 (startTime ? '<div class="current-race-time">発走 ' + escapeHtml(startTime) + '</div>' : '') +
               '</div>' +
-              '<button class="current-race-open" type="button" aria-label="' + escapeHtml(race[0]) + 'Rの予想を見る" ' +
-                'onclick="gtag(\'event\', \'prediction_view_click\', {source:\'current\'}); openPredictionDetail(\'' +
-                  escapeJs(schedule.id) + '\',\'' + escapeJs(today) + '\',\'' + escapeJs(race[0]) + '\')">›</button>' +
             '</div>'
           );
         }).join("")
