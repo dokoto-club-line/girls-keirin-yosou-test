@@ -2443,6 +2443,48 @@
   .current-featured-comment { font-size: 12px; }
 }
 
+
+
+/* =====================================
+   全ページ共通：トップに戻るボタン
+   添付デザインに統一（動作・遷移先は変更しない）
+===================================== */
+.top-back-button,
+.detail-back-button,
+.current-info-top-button,
+.prediction-detail-back-button,
+.today-back-button,
+.results-back-button,
+.girls-character-back-button {
+  display: block;
+  width: calc(100% - 2px);
+  min-height: 58px;
+  margin: 18px 1px 24px;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #d82c78 0%, #e34886 100%);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  appearance: none;
+  box-sizing: border-box;
+}
+
+.top-back-button:focus-visible,
+.detail-back-button:focus-visible,
+.current-info-top-button:focus-visible,
+.prediction-detail-back-button:focus-visible,
+.today-back-button:focus-visible,
+.results-back-button:focus-visible,
+.girls-character-back-button:focus-visible {
+  outline: 3px solid #8f174e;
+  outline-offset: 3px;
+}
+
 </style>
 
 <!-- Google Analytics 4 -->
