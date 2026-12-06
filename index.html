@@ -1480,7 +1480,9 @@
 .today-page {
   display: none;
   width: 100%;
+  max-width: 600px;
   min-height: 100vh;
+  margin: 0 auto;
   background: #fff;
 }
 .today-page.active { display: block; }
@@ -2124,6 +2126,323 @@
   height: 76px;
 }
     
+
+/* ========================================
+   現在開催中の情報画面
+======================================== */
+.current-info-page {
+  display: none;
+  width: 100%;
+  min-height: 100vh;
+  background: #fff;
+}
+.current-info-page.active { display: block; }
+
+.current-info-header {
+  position: relative;
+  width: 100%;
+  padding: 17px 42px 15px;
+  background: linear-gradient(120deg, #ed0870, #d90065);
+  color: #fff;
+  text-align: center;
+  box-sizing: border-box;
+}
+.current-info-back {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 32px;
+  height: 42px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font-size: 43px;
+  line-height: 1;
+  cursor: pointer;
+}
+.current-info-title {
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+.current-info-date {
+  margin-top: 4px;
+  font-size: 14px;
+  font-weight: 800;
+}
+.current-info-content {
+  width: 100%;
+  padding: 14px 12px 8px;
+  box-sizing: border-box;
+}
+.current-event-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.current-event-card {
+  overflow: hidden;
+  border: 1px solid #e8e8e8;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,.07);
+}
+.current-event-summary {
+  display: block;
+  position: relative;
+  list-style: none;
+  cursor: pointer;
+}
+.current-event-summary::-webkit-details-marker { display: none; }
+.current-event-chevron {
+  margin-left: 4px;
+  color: #d90065;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1;
+}
+.current-event-card[open] .current-event-chevron { transform: rotate(180deg); }
+.current-event-visual {
+  position: relative;
+  min-height: 116px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  background: linear-gradient(120deg, #fce6f0, #f8b8d2 48%, #e9f4ff);
+}
+.current-event-visual.has-image {
+  background-size: cover;
+  background-position: center;
+}
+.current-event-visual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 48%, rgba(255,255,255,.08) 100%);
+}
+.current-event-visual-copy {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 12px 14px 10px;
+  box-sizing: border-box;
+}
+.current-event-grade {
+  display: inline-block;
+  min-width: 62px;
+  margin-bottom: 7px;
+  padding: 4px 13px;
+  border-radius: 22px;
+  background: #e60068;
+  color: #fff;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 900;
+}
+.current-event-name {
+  color: #d90065;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.2;
+  text-shadow: 0 1px 0 #fff;
+}
+.current-event-period {
+  margin-top: 5px;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 800;
+}
+.current-event-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 8px 14px;
+  background: #fff4f8;
+  box-sizing: border-box;
+}
+.current-status-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 76px;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  background: #ed2c83;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+}
+.current-status-text {
+  color: #171717;
+  font-size: 15px;
+  font-weight: 900;
+}
+.current-target-races {
+  margin-left: auto;
+  text-align: right;
+}
+.current-target-label {
+  display: block;
+  color: #333;
+  font-size: 11px;
+  font-weight: 800;
+}
+.current-target-numbers {
+  display: block;
+  color: #1646a4;
+  font-size: 21px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+.current-event-body {
+  padding: 12px 12px 13px;
+}
+.current-section-heading {
+  margin: 5px 0 9px;
+  color: #d90065;
+  font-size: 19px;
+  font-weight: 900;
+}
+.current-race-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.current-race-item {
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #fff2f7;
+  box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  box-sizing: border-box;
+}
+.current-race-number {
+  min-width: 72px;
+  color: #e60068;
+  font-size: 27px;
+  font-weight: 900;
+}
+.current-race-meta {
+  flex: 1;
+  min-width: 0;
+}
+.current-race-published {
+  display: inline-block;
+  padding: 4px 10px;
+  border: 2px solid #f04491;
+  border-radius: 20px;
+  color: #d90065;
+  font-size: 13px;
+  font-weight: 900;
+}
+.current-race-time {
+  margin-top: 3px;
+  color: #171717;
+  font-size: 13px;
+  font-weight: 800;
+}
+.current-race-open {
+  min-width: 30px;
+  border: 0;
+  background: transparent;
+  color: #e60068;
+  font-size: 31px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.current-featured-box {
+  margin-top: 16px;
+  padding: 11px 12px;
+  border-radius: 18px;
+  background: #fff0f6;
+}
+.current-featured-list {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.current-featured-row {
+  display: grid;
+  grid-template-columns: minmax(100px, 38%) 1fr;
+  gap: 9px;
+  align-items: center;
+  color: #171717;
+}
+.current-featured-name {
+  font-size: 15px;
+  font-weight: 900;
+}
+.current-featured-comment {
+  padding-left: 9px;
+  border-left: 2px solid #c7a9b6;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.current-all-button,
+.current-info-top-button {
+  display: block;
+  width: 100%;
+  min-height: 54px;
+  margin-top: 15px;
+  border: 2px solid #e60068;
+  border-radius: 28px;
+  background: #fff;
+  color: #d90065;
+  font-size: 18px;
+  font-weight: 900;
+  cursor: pointer;
+}
+.current-info-top-button {
+  width: calc(100% - 24px);
+  margin: 18px 12px 24px;
+}
+.current-event-summary {
+  display: block;
+  list-style: none;
+  cursor: pointer;
+}
+.current-event-summary::-webkit-details-marker {
+  display: none;
+}
+.current-event-toggle {
+  display: block;
+  width: 100%;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.current-event-chevron {
+  margin-left: 7px;
+  color: #d90065;
+  font-size: 25px;
+  font-weight: 900;
+}
+.current-info-empty {
+  padding: 28px 14px;
+  border-radius: 14px;
+  background: #fff2f7;
+  color: #666;
+  text-align: center;
+  font-size: 14px;
+}
+@media (max-width: 380px) {
+  .current-info-header { padding-left: 38px; padding-right: 38px; }
+  .current-info-title { font-size: 18px; }
+  .current-info-content { padding-left: 8px; padding-right: 8px; }
+  .current-event-name { font-size: 24px; }
+  .current-featured-row { grid-template-columns: minmax(90px, 38%) 1fr; gap: 6px; }
+  .current-featured-name { font-size: 13px; }
+  .current-featured-comment { font-size: 12px; }
+}
+
 </style>
 
 <!-- Google Analytics 4 -->
@@ -2464,6 +2783,28 @@
 
   </section>
 
+
+<!-- ======================================
+     現在開催中の情報画面
+======================================= -->
+
+<section id="currentInfoPage" class="current-info-page">
+
+  <header class="current-info-header">
+    <button class="current-info-back" type="button" onclick="backToTopFromCurrent()" aria-label="戻る">‹</button>
+    <div class="current-info-title">本日開催中のガールズケイリン</div>
+    <div class="current-info-date" id="currentInfoDate"></div>
+  </header>
+
+  <main class="current-info-content">
+    <div id="currentEventList" class="current-event-list">
+      <div class="current-info-empty">開催情報を読み込み中です…</div>
+    </div>
+  </main>
+
+  <button class="current-info-top-button" type="button" onclick="backToTopFromCurrent()">← トップに戻る</button>
+
+</section>
 
 
 
@@ -3106,6 +3447,7 @@ prefetchSchedule();
 function openSchedule() {
 
   document.getElementById("topPage").style.display = "none";
+  document.getElementById("currentInfoPage").classList.remove("active");
   document.getElementById("schedulePage").classList.add("active");
 
   window.scrollTo(0, 0);
@@ -3988,9 +4330,13 @@ function renderTodayPredictions(predictions) {
           return;
         }
 
+        window.predictionReturnToCurrent =
+          document.getElementById("currentInfoPage").classList.contains("active");
+
         document.getElementById("topPage").style.display = "none";
         document.getElementById("schedulePage").classList.remove("active");
         document.getElementById("detailPage").classList.remove("active");
+        document.getElementById("currentInfoPage").classList.remove("active");
         document.getElementById("predictionDetailPage").classList.add("active");
 
         let targetDate = predictionDate || getTodayInJapan();
@@ -4086,231 +4432,152 @@ gtag('event', 'start_list_click', {
 
    
 function renderPredictionDetail(schedule, targetDate, selectedRaceNumber) {
-
   const list = document.getElementById("predictionDetailList");
   if (!list) return;
 
   const targetScheduleId = String(schedule.id).trim().padStart(3, "0");
+  const selectedRace = String(selectedRaceNumber ?? "").trim();
 
-  let predictions = (window.dailyPredictionsData || []).filter(function(item) {
-    const itemScheduleId = String(item.scheduleId ?? item.id ?? "").trim().padStart(3, "0");
+  const predictions = (window.dailyPredictionsData || []).filter(function(item) {
+    const itemScheduleId = String(item.scheduleId ?? item.id ?? item["開催ID"] ?? "")
+      .trim().padStart(3, "0");
     const itemDate = normalizeDateString(
-      item.predictionDate ?? item.date ?? item.yosobi ?? ""
+      item.predictionDate ?? item.date ?? item.yosobi ?? item["予想日"] ?? ""
     );
-    const itemRaceNumber = String(
-      item.raceNumber ?? item.raceNo ?? item.race ?? ""
-    ).trim();
-    const selectedRace = String(selectedRaceNumber ?? "").trim();
-
+    const itemRace = String(item.raceNumber ?? item.raceNo ?? item.race ?? item["レース番号"] ?? "").trim();
     return itemScheduleId === targetScheduleId &&
       itemDate === targetDate &&
-      (selectedRace === "" || itemRaceNumber === selectedRace);
-  });
-
-  predictions.sort(function(a, b) {
-    return Number(a.raceNumber ?? a.raceNo ?? a.race ?? 0) -
-      Number(b.raceNumber ?? b.raceNo ?? b.race ?? 0);
+      (!selectedRace || itemRace === selectedRace);
   });
 
   if (!predictions.length) {
-    list.innerHTML =
-      '<div class="prediction-detail-empty">このレースの予想はまだ公開されていません。</div>';
+    list.innerHTML = '<div class="prediction-detail-empty">このレースの予想はまだ公開されていません。</div>';
     return;
   }
 
   const characters = [
-    { name: "DOKOりん", color: "#e91e78", bg: "#fff0f6", border: "#f7b4d2",
-      honmei: ["honmei", "main", "honmeiText", "本命"],
-      taikou: ["taikou", "second", "taikouText", "対抗"],
-      ana: ["ana", "third", "anaText", "穴"] },
-    { name: "DOKOめぐ", color: "#f39800", bg: "#fff7e8", border: "#ffd98a",
-      honmei: ["megHonmei", "dokoMegHonmei", "honmeiMeg"],
-      taikou: ["megTaikou", "dokoMegTaikou", "taikouMeg"],
-      ana: ["megAna", "dokoMegAna", "anaMeg"] },
-    { name: "DOKOれお", color: "#1685e8", bg: "#eef7ff", border: "#acd7ff",
-      honmei: ["reoHonmei", "dokoReoHonmei", "honmeiReo"],
-      taikou: ["reoTaikou", "dokoReoTaikou", "taikouReo"],
-      ana: ["reoAna", "dokoReoAna", "anaReo"] },
-    { name: "DOKOなぎ", color: "#a323bd", bg: "#fbf0ff", border: "#e3b7f2",
-      honmei: ["nagiHonmei", "dokoNagiHonmei", "honmeiNagi"],
-      taikou: ["nagiTaikou", "dokoNagiTaikou", "taikouNagi"],
-      ana: ["nagiAna", "dokoNagiAna", "anaNagi"] }
+    {name:"DOKOりん",color:"#e91e78",bg:"#fff0f6",border:"#f7b4d2",honmei:["honmei","main","honmeiText"],taikou:["taikou","second","taikouText"],ana:["ana","third","anaText"]},
+    {name:"DOKOめぐ",color:"#f39800",bg:"#fff7e8",border:"#ffd98a",honmei:["megHonmei","dokoMegHonmei","honmeiMeg","honmei"],taikou:["megTaikou","dokoMegTaikou","taikouMeg","taikou"],ana:["megAna","dokoMegAna","anaMeg","ana"]},
+    {name:"DOKOれお",color:"#1685e8",bg:"#eef7ff",border:"#acd7ff",honmei:["reoHonmei","dokoReoHonmei","honmeiReo","honmei"],taikou:["reoTaikou","dokoReoTaikou","taikouReo","taikou"],ana:["reoAna","dokoReoAna","anaReo","ana"]},
+    {name:"DOKOなぎ",color:"#a323bd",bg:"#fbf0ff",border:"#e3b7f2",honmei:["nagiHonmei","dokoNagiHonmei","honmeiNagi","honmei"],taikou:["nagiTaikou","dokoNagiTaikou","taikouNagi","taikou"],ana:["nagiAna","dokoNagiAna","anaNagi","ana"]}
   ];
 
-  function getValue(item, keys) {
-    if (!item) return "";
+  function characterName(row) {
+    return String(row.characterName ?? row.character ?? row.character_name ?? row["キャラクター名"] ?? "").trim();
+  }
+  function valueOf(row, keys) {
+    if (!row) return "";
     for (const key of keys) {
-      if (item[key] !== undefined && item[key] !== null) {
-        const value = String(item[key]).trim();
-        if (value !== "") return value;
+      if (row[key] !== undefined && row[key] !== null && String(row[key]).trim() !== "") {
+        return String(row[key]).trim();
       }
     }
     return "";
   }
 
-  function getCharacterName(item) {
-    return String(
-      item["キャラクター名"] ??
-      item.characterName ??
-      item.character ??
-      item.character_name ??
-      ""
-    ).trim();
-  }
-
-  // 同じレース番号のデータを1つのカードにまとめる
-  const raceGroups = new Map();
-  predictions.forEach(function(item) {
-    const raceNo = String(item.raceNumber ?? item.raceNo ?? item.race ?? "").trim();
-    if (!raceGroups.has(raceNo)) raceGroups.set(raceNo, []);
-    raceGroups.get(raceNo).push(item);
+  const raceMap = new Map();
+  predictions.forEach(function(row) {
+    const race = String(row.raceNumber ?? row.raceNo ?? row.race ?? row["レース番号"] ?? "").trim();
+    if (!race) return;
+    if (!raceMap.has(race)) raceMap.set(race, []);
+    raceMap.get(race).push(row);
   });
 
-  list.innerHTML = Array.from(raceGroups.entries()).map(function(group) {
-    const raceNumber = group[0];
-    const raceRows = group[1];
-    const firstRow = raceRows[0];
+  const races = Array.from(raceMap.entries()).sort(function(a,b) {
+    return Number(a[0]) - Number(b[0]);
+  });
 
-    const raceName = firstRow.raceName ?? firstRow.name ?? firstRow["レース名"] ?? "";
-    const startTime = firstRow.startTime ?? firstRow.time ?? firstRow["発走時刻"] ?? "";
-    const url = firstRow.startListUrl ?? firstRow.raceUrl ??
-      firstRow.entryUrl ?? firstRow.url ?? firstRow["出走表URL"] ?? "";
+  list.innerHTML = races.map(function(entry) {
+    const raceNumber = entry[0];
+    const rows = entry[1];
+    const first = rows[0];
+    const raceName = first.raceName ?? first.name ?? first["レース名"] ?? "";
+    const startTime = first.startTime ?? first.time ?? first["発走時刻"] ?? "";
+    const url = first.startListUrl ?? first.raceUrl ?? first.entryUrl ?? first.url ?? first["出走表URL"] ?? "";
 
-    const hasCharacterRows = raceRows.some(function(row) {
-      return getCharacterName(row) !== "";
-    });
+    const charactersHtml = characters.map(function(ch, index) {
+      // 現行Code.gsの「キャラクターごとに1行」のデータを優先する
+      let row = rows.find(function(item) { return characterName(item) === ch.name; });
 
-    const characterHtml = characters.map(function(ch) {
-      const characterRow = hasCharacterRows
-        ? raceRows.find(function(row) {
-            return getCharacterName(row) === ch.name;
-          })
-        : firstRow;
+      // 旧形式の「1行に4キャラクター分」のデータにも対応する
+      if (!row) {
+        const aggregateKeys = ch.honmei.concat(ch.taikou, ch.ana)
+          .filter(function(key) { return !["honmei","taikou","ana"].includes(key); });
+        row = rows.find(function(item) {
+          return aggregateKeys.some(function(key) {
+            return item[key] !== undefined && String(item[key]).trim() !== "";
+          });
+        });
+        if (!row && index === 0 && !rows.some(function(item) { return characterName(item); })) {
+          row = first;
+        }
+      }
 
-      // キャラクター別の行形式なら共通項目、横持ち形式ならキャラクター別項目を読む
-      const useGenericFields = hasCharacterRows;
-      const honmei = getValue(characterRow,
-        useGenericFields ? ["honmei", "main", "honmeiText", "本命"] : ch.honmei);
-      const taikou = getValue(characterRow,
-        useGenericFields ? ["taikou", "second", "taikouText", "対抗"] : ch.taikou);
-      const ana = getValue(characterRow,
-        useGenericFields ? ["ana", "third", "anaText", "穴"] : ch.ana);
+      const honmei = valueOf(row, ch.honmei);
+      const taikou = valueOf(row, ch.taikou);
+      const ana = valueOf(row, ch.ana);
+      const hasPrediction = Boolean(honmei || taikou || ana);
+      const style = "--char-color:"+ch.color+";--char-bg:"+ch.bg+";--char-border:"+ch.border+";";
 
-      const style = "--char-color:" + ch.color + ";" +
-        "--char-bg:" + ch.bg + ";" +
-        "--char-border:" + ch.border + ";";
+      const valueHtml = hasPrediction
+        ? '<div class="prediction-values" style="'+style+'">'+
+            '<div class="prediction-value-row"><div class="prediction-mark main">◎</div><div class="prediction-label">本命</div><div class="prediction-number">'+escapeHtml(honmei || "なし")+'</div></div>'+
+            '<div class="prediction-value-row"><div class="prediction-mark second">○</div><div class="prediction-label">対抗</div><div class="prediction-number">'+escapeHtml(taikou || "なし")+'</div></div>'+
+            '<div class="prediction-value-row"><div class="prediction-mark third">▲</div><div class="prediction-label">穴</div><div class="prediction-number">'+escapeHtml(ana || "なし")+'</div></div>'+
+          '</div>'
+        : '<div class="prediction-values" style="'+style+'"><div class="prediction-detail-empty">このキャラクターの予想はありません。</div></div>';
 
-      const rows = (honmei || taikou || ana)
-        ? (
-            '<div class="prediction-values" style="' + style + '">' +
-              '<div class="prediction-value-row">' +
-                '<div class="prediction-mark main">◎</div>' +
-                '<div class="prediction-label">本命</div>' +
-                '<div class="prediction-number">' + escapeHtml(honmei || "なし") + '</div>' +
-              '</div>' +
-              '<div class="prediction-value-row">' +
-                '<div class="prediction-mark second">○</div>' +
-                '<div class="prediction-label">対抗</div>' +
-                '<div class="prediction-number">' + escapeHtml(taikou || "なし") + '</div>' +
-              '</div>' +
-              '<div class="prediction-value-row">' +
-                '<div class="prediction-mark third">▲</div>' +
-                '<div class="prediction-label">穴</div>' +
-                '<div class="prediction-number">' + escapeHtml(ana || "なし") + '</div>' +
-              '</div>' +
-            '</div>'
-          )
-        : (
-            '<div class="prediction-values" style="' + style + '">' +
-              '<div class="prediction-detail-empty">このキャラクターの予想はありません。</div>' +
-            '</div>'
-          );
-
-      return (
-        '<section style="margin-bottom:12px;padding:10px;border:1px solid ' +
-          ch.border + ';border-radius:10px;background:' + ch.bg + ';">' +
-          '<div style="margin-bottom:8px;color:' + ch.color +
-            ';font-size:16px;font-weight:900;">' + ch.name + '</div>' +
-          rows +
-        '</section>'
-      );
+      return '<section style="margin-bottom:12px;padding:10px;border:1px solid '+ch.border+';border-radius:10px;background:'+ch.bg+';">'+
+        '<div style="margin-bottom:8px;color:'+ch.color+';font-size:16px;font-weight:900;">'+ch.name+'</div>'+
+        valueHtml+'</section>';
     }).join("");
 
-    return (
-      '<article class="prediction-detail-card">' +
-        '<div class="prediction-detail-race-head">' +
-          '<div class="prediction-detail-race-number">' +
-            escapeHtml(raceNumber) + 'R' +
-          '</div>' +
-          '<div class="prediction-detail-race-info">' +
-            '<div class="prediction-detail-race-name">' +
-              escapeHtml(raceName || "ガールズ予選") +
-            '</div>' +
-            '<div class="prediction-detail-race-time">' +
-              (startTime ? '発走 ' + escapeHtml(startTime) : '') +
-            '</div>' +
-          '</div>' +
-        '</div>' +
-        characterHtml +
-        (url
-          ? '<a class="start-list-link" href="' + escapeHtml(url) +
-              '" target="_blank" rel="noopener noreferrer">' +
-              '<span class="external-icon">↗</span>' +
-              '<span>' + escapeHtml(raceNumber) + 'R の出走表はこちら</span>' +
-              '<span class="link-arrow">›</span>' +
-            '</a>'
-          : '') +
-      '</article>'
-    );
+    return '<article class="prediction-detail-card">'+
+      '<div class="prediction-detail-race-head">'+
+        '<div class="prediction-detail-race-number">'+escapeHtml(raceNumber)+'R</div>'+
+        '<div class="prediction-detail-race-info"><div class="prediction-detail-race-name">'+escapeHtml(raceName)+'</div>'+
+        '<div class="prediction-detail-race-time">'+(startTime?'発走 '+escapeHtml(startTime):'')+'</div></div>'+
+      '</div>'+charactersHtml+
+      (url?'<a class="start-list-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><span class="external-icon">↗</span><span>'+escapeHtml(raceNumber)+'R の出走表はこちら</span><span class="link-arrow">›</span></a>':'')+
+      '</article>';
   }).join("");
 }
 
 
 function backFromPredictionDetail() {
+  const detailPage = document.getElementById("predictionDetailPage");
+  if (detailPage) detailPage.classList.remove("active");
 
-  document
-    .getElementById("predictionDetailPage")
-    .classList.remove("active");
+  if (window.predictionReturnToCurrent) {
+    window.predictionReturnToCurrent = false;
+    const currentPage = document.getElementById("currentInfoPage");
+    if (currentPage) currentPage.classList.add("active");
+    window.scrollTo(0, 0);
+    return;
+  }
 
-  document
-    .getElementById("detailPage")
-    .classList.remove("active");
-
-  document
-    .getElementById("schedulePage")
-    .classList.remove("active");
-
-  document
-    .querySelector(".app")
-    .style.display = "block";
-
-  document
-    .getElementById("topPage")
-    .style.display = "block";
-
+  document.getElementById("detailPage").classList.remove("active");
+  document.getElementById("schedulePage").classList.remove("active");
+  document.querySelector(".app").style.display = "block";
+  document.getElementById("topPage").style.display = "block";
   window.scrollTo(0, 0);
-
 }
 
 
-
     function getTodayInJapan() {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Tokyo",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(new Date());
 
-      const now = new Date();
+      const values = {};
+      parts.forEach(function(part) {
+        if (part.type !== "literal") values[part.type] = part.value;
+      });
 
-      const y =
-        now.getFullYear();
-
-      const m =
-        String(now.getMonth() + 1)
-          .padStart(2, "0");
-
-      const d =
-        String(now.getDate())
-          .padStart(2, "0");
-
-      return y + "-" + m + "-" + d;
-
+      return values.year + "-" + values.month + "-" + values.day;
     }
 
 
@@ -4407,161 +4674,222 @@ function backFromPredictionDetail() {
     }
 
 
+function renderCurrentInfoPage(currentSchedules, today) {
+
+  const list = document.getElementById("currentEventList");
+  const dateElement = document.getElementById("currentInfoDate");
+  if (!list) return;
+
+  const todayDate = new Date(today + "T00:00:00");
+  if (dateElement) {
+    dateElement.textContent =
+      formatJapaneseDate(today, getJapaneseWeekdayFromDate(todayDate)) + " 開催";
+  }
+
+  const schedules = Array.isArray(currentSchedules) ? currentSchedules : [];
+  if (!schedules.length) {
+    list.innerHTML =
+      '<div class="current-info-empty">本日開催中のガールズケイリンはありません。</div>';
+    return;
+  }
+
+  const allPredictions = window.dailyPredictionsData || [];
+
+  function normId(value) {
+    return String(value ?? "").trim().padStart(3, "0");
+  }
+
+  function getTodayRows(schedule) {
+    const sid = normId(schedule.id);
+    return allPredictions.filter(function(item) {
+      const itemId = normId(item.scheduleId ?? item.id ?? item["開催ID"] ?? "");
+      const itemDate = normalizeDateString(
+        item.predictionDate ?? item.date ?? item.yosobi ?? item["予想日"] ?? ""
+      );
+      return itemId === sid && itemDate === today;
+    });
+  }
+
+  function getRaceNumber(item) {
+    return String(item.raceNumber ?? item.raceNo ?? item.race ?? item["レース番号"] ?? "").trim();
+  }
+
+  function getFeaturedRows(schedule) {
+    return (window.featuredRidersData || []).filter(function(rider) {
+      return normId(rider.scheduleId ?? rider.id ?? rider["開催ID"] ?? "") === normId(schedule.id);
+    });
+  }
+
+  function renderOneSchedule(schedule, scheduleIndex) {
+    const venue = schedule.venue || schedule.name || schedule.venueText || "開催情報";
+    const grade = schedule.gradeText || schedule.grade || schedule.className || "";
+    const imageUrl =
+      schedule.imageUrl || schedule.venueImage || schedule.trackImage ||
+      schedule.photoUrl || schedule.image || "";
+    const rows = getTodayRows(schedule);
+
+    const raceMap = new Map();
+    rows.forEach(function(row) {
+      const raceNo = getRaceNumber(row);
+      if (!raceNo) return;
+      if (!raceMap.has(raceNo)) raceMap.set(raceNo, []);
+      raceMap.get(raceNo).push(row);
+    });
+
+    const races = Array.from(raceMap.entries()).sort(function(a, b) {
+      return Number(a[0]) - Number(b[0]);
+    });
+
+    const targetRaceText = races.length
+      ? races.map(function(item) { return item[0] + "R"; }).join("・")
+      : "予想準備中";
+
+    const isLastDay = today === normalizeDateString(schedule.endDate);
+    const startDate = formatJapaneseDate(schedule.startDate, schedule.startWeekday);
+    const endDate = formatJapaneseDate(schedule.endDate, schedule.endWeekday);
+    const periodText = startDate === endDate ? startDate + " 開催" : startDate + "～" + endDate;
+
+    const visualStyle = imageUrl
+      ? ' style="background-image:url(&quot;' + escapeHtml(imageUrl) + '&quot;)"'
+      : "";
+    const visualClass = imageUrl ? "current-event-visual has-image" : "current-event-visual";
+
+    const raceHtml = races.length
+      ? races.map(function(race) {
+          const first = race[1][0];
+          const raceName = first.raceName ?? first.name ?? first["レース名"] ?? "";
+          const startTime = first.startTime ?? first.time ?? first["発走時刻"] ?? "";
+          return (
+            '<div class="current-race-item">' +
+              '<div class="current-race-number">' + escapeHtml(race[0]) + 'R</div>' +
+              '<div class="current-race-meta">' +
+                '<span class="current-race-published">予想公開中</span>' +
+                (startTime ? '<div class="current-race-time">発走 ' + escapeHtml(startTime) + '</div>' : '') +
+              '</div>' +
+              '<button class="current-race-open" type="button" aria-label="' + escapeHtml(race[0]) + 'Rの予想を見る" ' +
+                'onclick="gtag(\'event\', \'prediction_view_click\', {source:\'current\'}); openPredictionDetail(\'' +
+                  escapeJs(schedule.id) + '\',\'' + escapeJs(today) + '\',\'' + escapeJs(race[0]) + '\')">›</button>' +
+            '</div>'
+          );
+        }).join("")
+      : '<div class="current-info-empty">本日の予想はまだ公開されていません。</div>';
+
+    const featured = getFeaturedRows(schedule);
+    const featuredHtml = featured.length
+      ? featured.map(function(rider) {
+          return (
+            '<div class="current-featured-row">' +
+              '<div class="current-featured-name">' + escapeHtml(rider.riderName || rider.name || "") + '</div>' +
+              '<div class="current-featured-comment">' + escapeHtml(rider.comment || "") + '</div>' +
+            '</div>'
+          );
+        }).join("")
+      : '<div class="current-info-empty">現在、注目選手の情報はありません。</div>';
+
+    return (
+      '<details class="current-event-card" ' + (scheduleIndex === 0 ? 'open' : '') + '>' +
+        '<summary class="current-event-summary">' +
+        '<div class="' + visualClass + '"' + visualStyle + '>' +
+          '<div class="current-event-visual-copy">' +
+            (grade ? '<div class="current-event-grade">' + escapeHtml(grade) + '</div>' : '') +
+            '<div class="current-event-name">' + escapeHtml(venue) + '</div>' +
+            '<div class="current-event-period">' + escapeHtml(periodText) + '</div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="current-event-status">' +
+          '<span class="current-status-badge">本日</span>' +
+          '<span class="current-status-text">' + (isLastDay ? '最終日' : '開催中') + '</span>' +
+          '<span class="current-target-races">' +
+            '<span class="current-target-label">予想対象レース</span>' +
+            '<span class="current-target-numbers">' + escapeHtml(targetRaceText) + '</span>' +
+          '</span>' +
+          '<span class="current-event-chevron">⌄</span>' +
+        '</div>' +
+        '</summary>' +
+        '<div class="current-event-body">' +
+          '<h2 class="current-section-heading">♛ 本日の予想レース</h2>' +
+          '<div class="current-race-list">' + raceHtml + '</div>' +
+          (featured.length || scheduleIndex === 0
+            ? '<section class="current-featured-box">' +
+                '<h2 class="current-section-heading">♛ 注目選手' + (featured.length >= 3 ? '（' + featured.length + '名）' : '') + '</h2>' +
+                '<div class="current-featured-list">' + featuredHtml + '</div>' +
+              '</section>'
+            : '') +
+          (races.length
+            ? '<button class="current-all-button" type="button" onclick="gtag(\'event\', \'prediction_view_click\', {source:\'current\'}); openPredictionDetail(\'' +
+                escapeJs(schedule.id) + '\',\'' + escapeJs(today) + '\',\'\')">' +
+                escapeHtml(venue) + 'の予想をすべて見る ›</button>'
+            : '') +
+        '</div>' +
+      '</details>'
+    );
+  }
+
+  list.innerHTML = schedules.map(renderOneSchedule).join("");
+}
+
+
 function openCurrent() {
 
   window.predictionEntrySource = "current";
-
   const today = getTodayInJapan();
 
-  // ========================================
-  // 現在開催中の情報を表示
-  // ========================================
+  const app = document.querySelector(".app");
+  const topPage = document.getElementById("topPage");
+  const currentPage = document.getElementById("currentInfoPage");
+  const list = document.getElementById("currentEventList");
 
-  function showCurrentSchedule() {
+  // currentInfoPageは.appの外側にあるため、.appを隠して先頭位置に表示する
+  if (app) app.style.display = "none";
+  if (topPage) topPage.style.display = "none";
+  if (currentPage) currentPage.classList.add("active");
 
-    try {
+  document.getElementById("schedulePage").classList.remove("active");
+  document.getElementById("detailPage").classList.remove("active");
+  document.getElementById("predictionDetailPage").classList.remove("active");
+  document.getElementById("todayPage").classList.remove("active");
 
-      const currentSchedule =
-        (window.scheduleData || []).find(
-          function(schedule) {
-
-            return (
-              today >= schedule.startDate &&
-              today <= schedule.endDate
-            );
-
-          }
-        );
-
-      // ------------------------------------
-      // 現在開催中の開催がない場合
-      // ------------------------------------
-
-      if (!currentSchedule) {
-
-        document.querySelector(".app")
-          .style.display = "none";
-
-        document.getElementById("schedulePage")
-          .classList.remove("active");
-
-        document.getElementById("detailPage")
-          .classList.add("active");
-
-        document.getElementById("detailHeaderTitle")
-          .textContent = "現在開催中";
-
-        document.getElementById("detailHeaderPeriod")
-          .textContent = "現在開催中の開催はありません。";
-
-        document.querySelector(".detail-content")
-          .style.display = "none";
-
-        window.scrollTo(0, 0);
-
-        return;
-
-      }
-
-      // ------------------------------------
-      // 開催情報を表示
-      // ------------------------------------
-
-      document.querySelector(".app")
-        .style.display = "none";
-
-      document.getElementById("schedulePage")
-        .classList.remove("active");
-
-      document.getElementById("detailPage")
-        .classList.add("active");
-
-      document.querySelector(".detail-content")
-        .style.display = "";
-
-      document.getElementById("detailHeaderTitle")
-        .textContent = currentSchedule.venueText;
-
-      document.getElementById("detailHeaderPeriod")
-        .textContent =
-        formatJapaneseDate(
-          currentSchedule.startDate,
-          currentSchedule.startWeekday
-        ) +
-        "～" +
-        formatJapaneseDate(
-          currentSchedule.endDate,
-          currentSchedule.endWeekday
-        ) +
-        " 開催";
-
-      // 注目選手
-      renderFeaturedRiders(
-        currentSchedule.id
-      );
-
-      // 日別予想
-      renderDailyPredictions(
-        currentSchedule
-      );
-
-      window.scrollTo(0, 0);
-
-      console.log(
-        "★ 現在開催中の情報表示完了"
-      );
-
-    } catch (error) {
-
-      console.error(
-        "openCurrent error:",
-        error
-      );
-
-      alert(
-        "現在開催中の情報を取得できませんでした。"
-      );
-
-    }
-
+  if (list) {
+    list.innerHTML = '<div class="current-info-empty">開催情報を読み込み中です…</div>';
   }
 
-
-  // ========================================
-  // データ取得
-  // ① スケジュール
-  // ② 注目選手・日別予想
-  // ========================================
+  window.scrollTo(0, 0);
 
   prefetchSchedule()
-
     .then(function() {
-
       return loadDetailData();
-
     })
-
     .then(function() {
+      const currentSchedules = (window.scheduleData || []).filter(function(schedule) {
+        const start = normalizeDateString(schedule.startDate);
+        const end = normalizeDateString(schedule.endDate);
+        return start && end && today >= start && today <= end;
+      });
 
-      showCurrentSchedule();
-
+      renderCurrentInfoPage(currentSchedules, today);
+      window.scrollTo(0, 0);
     })
-
     .catch(function(error) {
-
-      console.error(
-        "現在開催中データ取得エラー:",
-        error
-      );
-
-      alert(
-        "現在開催中の情報を取得できませんでした。時間をおいて再度お試しください。"
-      );
-
+      console.error("openCurrent error:", error);
+      if (list) {
+        list.innerHTML =
+          '<div class="current-info-empty">現在開催中の情報を取得できませんでした。<br>時間をおいて再度お試しください。</div>';
+      }
     });
-
 }
 
+
+function backToTopFromCurrent() {
+  const currentPage = document.getElementById("currentInfoPage");
+  const app = document.querySelector(".app");
+  const topPage = document.getElementById("topPage");
+
+  if (currentPage) currentPage.classList.remove("active");
+  if (app) app.style.display = "block";
+  if (topPage) topPage.style.display = "block";
+
+  window.scrollTo(0, 0);
+}
 
 
 
@@ -4609,6 +4937,8 @@ function openToday() {
         .getElementById("detailPage")
         .classList
         .remove("active");
+
+      document.getElementById("currentInfoPage").classList.remove("active");
 
 
       document
@@ -4820,6 +5150,10 @@ window.resultsCurrentMonth = targetMonth;
 
         document
           .getElementById("todayPage")
+          .classList.remove("active");
+
+        document
+          .getElementById("currentInfoPage")
           .classList.remove("active");
 
         document
