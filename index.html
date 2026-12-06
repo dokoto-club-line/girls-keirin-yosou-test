@@ -3633,18 +3633,24 @@ function openSchedule() {
       list.innerHTML =
         schedules.map(function(item) {
 
-          const dateText =
-            escapeHtml(item.startText) +
-            "～" +
-            escapeHtml(item.endText);
+          // 開催日が1日だけの場合は期間表記にせず、日付・曜日を1つだけ表示
+          const isSingleDay =
+            String(item.startDate || "") === String(item.endDate || "") ||
+            String(item.startText || "") === String(item.endText || "");
 
+          const dateText = isSingleDay
+            ? escapeHtml(item.startText)
+            : escapeHtml(item.startText) +
+              "～" +
+              escapeHtml(item.endText);
 
-          const weekdayText =
-            "(" +
-            escapeHtml(item.startWeekday) +
-            ")～(" +
-            escapeHtml(item.endWeekday) +
-            ")";
+          const weekdayText = isSingleDay
+            ? "(" + escapeHtml(item.startWeekday) + ")"
+            : "(" +
+              escapeHtml(item.startWeekday) +
+              ")～(" +
+              escapeHtml(item.endWeekday) +
+              ")";
 
 
           return (
@@ -4616,33 +4622,21 @@ function backToCurrentInfoFromPredictionDetail() {
 
 
 function backFromPredictionDetail() {
-  // 「トップに戻る」は、どの画面から予想詳細を開いた場合でも
-  // ガールズ競輪予想サイトのTOPメニューへ戻す。
-  const pageIds = [
-    "predictionDetailPage",
-    "currentInfoPage",
-    "detailPage",
-    "schedulePage",
-    "todayPage",
-    "resultsPage"
-  ];
+  const detailPage = document.getElementById("predictionDetailPage");
+  if (detailPage) detailPage.classList.remove("active");
 
-  pageIds.forEach(function(id) {
-    const page = document.getElementById(id);
-    if (page) page.classList.remove("active");
-  });
+  if (window.predictionReturnToCurrent) {
+    window.predictionReturnToCurrent = false;
+    const currentPage = document.getElementById("currentInfoPage");
+    if (currentPage) currentPage.classList.add("active");
+    window.scrollTo(0, 0);
+    return;
+  }
 
-  window.predictionReturnToCurrent = false;
-
-  const currentBackButton =
-    document.getElementById("prediction-current-back-button");
-  if (currentBackButton) currentBackButton.style.display = "none";
-
-  const app = document.querySelector(".app");
-  const topPage = document.getElementById("topPage");
-  if (app) app.style.display = "block";
-  if (topPage) topPage.style.display = "block";
-
+  document.getElementById("detailPage").classList.remove("active");
+  document.getElementById("schedulePage").classList.remove("active");
+  document.querySelector(".app").style.display = "block";
+  document.getElementById("topPage").style.display = "block";
   window.scrollTo(0, 0);
 }
 
