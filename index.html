@@ -3725,15 +3725,23 @@ document.querySelector(".detail-content")
     schedule.venueText;
 
 
-  document.getElementById("detailHeaderPeriod").textContent =
+  const detailStartDateText =
     formatJapaneseDate(
       schedule.startDate,
       schedule.startWeekday
-    ) +
-    "～" +
+    );
+
+  const detailEndDateText =
     formatJapaneseDate(
       schedule.endDate,
       schedule.endWeekday
+    );
+
+  document.getElementById("detailHeaderPeriod").textContent =
+    (
+      schedule.startDate === schedule.endDate
+        ? detailStartDateText
+        : detailStartDateText + "～" + detailEndDateText
     ) +
     " 開催";
 
