@@ -2872,6 +2872,16 @@
   </main>
 
   <button
+    id="prediction-current-back-button"
+    class="prediction-detail-back-button"
+    type="button"
+    onclick="backToCurrentInfoFromPredictionDetail()"
+    style="display:none;"
+  >
+    ← 本日開催中のガールズケイリンに戻る
+  </button>
+
+  <button
     class="prediction-detail-back-button"
     type="button"
     onclick="backFromPredictionDetail()"
@@ -4375,6 +4385,13 @@ function renderTodayPredictions(predictions) {
         window.predictionReturnToCurrent =
           document.getElementById("currentInfoPage").classList.contains("active");
 
+        const currentBackButton =
+          document.getElementById("prediction-current-back-button");
+        if (currentBackButton) {
+          currentBackButton.style.display =
+            window.predictionReturnToCurrent ? "block" : "none";
+        }
+
         document.getElementById("topPage").style.display = "none";
         document.getElementById("schedulePage").classList.remove("active");
         document.getElementById("detailPage").classList.remove("active");
@@ -4583,6 +4600,18 @@ function renderPredictionDetail(schedule, targetDate, selectedRaceNumber) {
       (url?'<a class="start-list-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><span class="external-icon">↗</span><span>'+escapeHtml(raceNumber)+'R の出走表はこちら</span><span class="link-arrow">›</span></a>':'')+
       '</article>';
   }).join("");
+}
+
+
+function backToCurrentInfoFromPredictionDetail() {
+  const detailPage = document.getElementById("predictionDetailPage");
+  const currentPage = document.getElementById("currentInfoPage");
+
+  if (detailPage) detailPage.classList.remove("active");
+  if (currentPage) currentPage.classList.add("active");
+
+  window.predictionReturnToCurrent = false;
+  window.scrollTo(0, 0);
 }
 
 
