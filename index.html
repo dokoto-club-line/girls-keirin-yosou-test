@@ -4616,21 +4616,33 @@ function backToCurrentInfoFromPredictionDetail() {
 
 
 function backFromPredictionDetail() {
-  const detailPage = document.getElementById("predictionDetailPage");
-  if (detailPage) detailPage.classList.remove("active");
+  // 「トップに戻る」は、どの画面から予想詳細を開いた場合でも
+  // ガールズ競輪予想サイトのTOPメニューへ戻す。
+  const pageIds = [
+    "predictionDetailPage",
+    "currentInfoPage",
+    "detailPage",
+    "schedulePage",
+    "todayPage",
+    "resultsPage"
+  ];
 
-  if (window.predictionReturnToCurrent) {
-    window.predictionReturnToCurrent = false;
-    const currentPage = document.getElementById("currentInfoPage");
-    if (currentPage) currentPage.classList.add("active");
-    window.scrollTo(0, 0);
-    return;
-  }
+  pageIds.forEach(function(id) {
+    const page = document.getElementById(id);
+    if (page) page.classList.remove("active");
+  });
 
-  document.getElementById("detailPage").classList.remove("active");
-  document.getElementById("schedulePage").classList.remove("active");
-  document.querySelector(".app").style.display = "block";
-  document.getElementById("topPage").style.display = "block";
+  window.predictionReturnToCurrent = false;
+
+  const currentBackButton =
+    document.getElementById("prediction-current-back-button");
+  if (currentBackButton) currentBackButton.style.display = "none";
+
+  const app = document.querySelector(".app");
+  const topPage = document.getElementById("topPage");
+  if (app) app.style.display = "block";
+  if (topPage) topPage.style.display = "block";
+
   window.scrollTo(0, 0);
 }
 
