@@ -1708,140 +1708,201 @@
 }
 
 
-/* 開催別実績 */
-
-.results-event-card {
-  width: 100%;
-  margin-bottom: 7px;
-  padding: 10px 12px;
-  border: 1px solid #eeeeee;
-  border-radius: 10px;
-  background: #ffffff;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-  box-sizing: border-box;
+/* キャラクター別実績 */
+.results-character-section {
+  margin-bottom: 22px;
 }
-
-.results-event-name {
-  margin-bottom: 7px;
-  color: #222222;
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.results-event-period {
-  margin-bottom: 8px;
-  color: #555555;
-  font-size: 12px;
-}
-
-.results-event-data {
+.results-character-row {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  width: 100%;
-  border-top: 1px solid #eeeeee;
-}
-
-.results-event-data-item {
-  padding: 6px 2px;
-  border-right: 1px solid #eeeeee;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.results-event-data-item:last-child {
-  border-right: none;
-}
-
-.results-event-data-item .label {
-  display: block;
-  color: #555555;
-  font-size: 10px;
-  font-weight: 700;
-  line-height: 1.3;
-}
-
-.results-event-data-item .value {
-  display: block;
-  margin-top: 3px;
-  color: #222222;
-  font-size: 15px;
-  font-weight: 800;
-}
-
-.results-event-data-item.hit .value {
-  color: #d82c78;
-}
-
-
-/* 的中率 */
-
-.results-event-rate {
-  margin-top: 8px;
-  padding-top: 7px;
-  border-top: 1px solid #eeeeee;
-  color: #d82c78;
-  text-align: right;
-  font-size: 16px;
-  font-weight: 800;
-}
-
-
-/* 的中レース一覧 */
-
-.results-hit-race-card {
-  display: grid;
-  grid-template-columns: 22px 1fr auto;
+  grid-template-columns: 1.15fr 0.75fr 0.75fr 1fr;
   align-items: center;
-  gap: 7px;
-  width: 100%;
-  min-height: 48px;
+  gap: 4px;
+  min-height: 55px;
   margin-bottom: 5px;
-  padding: 7px 9px;
-  border: 1px solid #eeeeee;
-  border-radius: 8px;
-  background: #ffffff;
-  box-sizing: border-box;
+  padding: 5px 7px;
+  border: 1px solid #f0c4dc;
+  border-radius: 12px;
+  background: #fff8fc;
 }
-
-.results-hit-star {
-  color: #f2a000;
-  font-size: 17px;
-  text-align: center;
-}
-
-.results-hit-info {
+.results-character-name {
+  display: flex;
+  align-items: center;
   min-width: 0;
-}
-
-.results-hit-name {
-  color: #222222;
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.results-hit-date {
-  margin-top: 2px;
-  color: #555555;
-  font-size: 11px;
-}
-
-.results-hit-type {
-  color: #d82c78;
+  gap: 5px;
+  color: #fff;
   font-size: 12px;
-  font-weight: 800;
-  text-align: center;
-}
-
-.results-hit-payout {
-  color: #d82c78;
-  font-size: 14px;
   font-weight: 800;
   white-space: nowrap;
 }
-
-
-/* データなし */
-
+.results-character-name img {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  object-fit: contain;
+}
+.results-character-name span {
+  display: block;
+  min-width: 0;
+  padding: 6px 7px;
+  border-radius: 20px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.results-character-row .metric {
+  text-align: center;
+  color: #222;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.results-character-row .metric strong {
+  display: block;
+  color: #d82c78;
+  font-size: 18px;
+  line-height: 1.2;
+}
+.results-character-row .metric.rate {
+  padding: 6px 3px;
+  border-radius: 10px;
+  background: #ffe3f0;
+  color: #222;
+}
+.results-character-row .metric.rate strong { font-size: 17px; }
+.results-event-card {
+  width: 100%;
+  margin-bottom: 9px;
+  padding: 10px;
+  border: 1px solid #f0c4dc;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+.results-event-top {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.2fr);
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 9px;
+}
+.results-event-heading { min-width: 0; }
+.results-event-name {
+  color: #222;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.results-event-period {
+  margin-top: 4px;
+  color: #555;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.results-event-total {
+  overflow: hidden;
+  border: 1px solid #f2c3dc;
+  border-radius: 9px;
+  background: #fff7fb;
+}
+.results-event-total-title {
+  padding: 4px;
+  background: #f8c3df;
+  color: #c91668;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 800;
+}
+.results-event-total-values {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  padding: 5px 2px;
+}
+.results-event-total-values div {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+}
+.results-event-total-values strong {
+  display: block;
+  color: #d82c78;
+  font-size: 17px;
+}
+.results-event-characters {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 5px;
+}
+.results-event-character {
+  min-width: 0;
+  padding: 6px 3px;
+  border-radius: 9px;
+  text-align: center;
+  background: #fff0f7;
+}
+.results-event-character .name {
+  display: block;
+  padding: 4px 2px;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.results-event-character .numbers {
+  margin-top: 4px;
+  color: #222;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.45;
+}
+.results-event-character .numbers strong {
+  color: #d82c78;
+  font-size: 14px;
+}
+.results-event-character .rate {
+  color: #d82c78;
+  font-size: 14px;
+  font-weight: 800;
+}
+.results-hit-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid #f0c4dc;
+  border-radius: 10px;
+}
+.results-hit-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.results-hit-table th {
+  padding: 8px 4px;
+  background: #f9d4e7;
+  color: #222;
+  font-weight: 800;
+}
+.results-hit-table td {
+  padding: 7px 4px;
+  border-top: 1px solid #eee;
+  text-align: center;
+}
+.results-hit-table td:first-child { color: #f0a000; font-size: 15px; }
+.results-hit-character {
+  display: inline-block;
+  min-width: 66px;
+  padding: 4px 6px;
+  border-radius: 15px;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+}
+.results-hit-payout {
+  color: #d82c78;
+  font-size: 12px;
+  font-weight: 800;
+}
 .results-empty {
   padding: 25px 10px;
   border: 1px solid #eeeeee;
@@ -1851,7 +1912,6 @@
   text-align: center;
   font-size: 14px;
 }
-
 
 /* トップに戻る */
 
@@ -1904,7 +1964,18 @@
   .results-event-data-item .value {
     font-size: 14px;
   }
-
+  .results-character-row { grid-template-columns: 1.15fr .65fr .65fr .9fr; gap:2px; padding:4px; }
+  .results-character-name { gap:2px; font-size:10px; }
+  .results-character-name img { width:34px; height:34px; flex-basis:34px; }
+  .results-character-name span { padding:5px 4px; }
+  .results-character-row .metric { font-size:9px; }
+  .results-character-row .metric strong { font-size:15px; }
+  .results-character-row .metric.rate strong { font-size:14px; }
+  .results-event-characters { gap:3px; }
+  .results-event-character .name { font-size:9px; }
+  .results-event-top { grid-template-columns: 1fr 1.15fr; }
+  .results-event-name { font-size:15px; }
+  .results-hit-table { font-size:10px; }
 }    
     
 
@@ -2880,16 +2951,6 @@
   </main>
 
   <button
-    id="prediction-detail-back-button"
-    class="prediction-detail-back-button"
-    type="button"
-    onclick="backToEventDetailFromPredictionDetail()"
-    style="display:none;"
-  >
-    ← 開催詳細に戻る
-  </button>
-
-  <button
     id="prediction-current-back-button"
     class="prediction-detail-back-button"
     type="button"
@@ -2982,44 +3043,33 @@
   <main class="results-content">
 
     <section class="results-summary">
-
       <div class="results-summary-item">
         <div>予想レース数</div>
-        <strong id="resultsPredictionCount">0</strong>
-        <span>R</span>
+        <strong id="resultsPredictionCount">0</strong><span>R</span>
       </div>
-
       <div class="results-summary-item">
         <div>的中レース数</div>
-        <strong id="resultsHitCount">0</strong>
-        <span>R</span>
+        <strong id="resultsHitCount">0</strong><span>R</span>
       </div>
-
       <div class="results-summary-item">
         <div>的中率</div>
         <strong id="resultsHitRate">0.0%</strong>
       </div>
-
     </section>
 
-
-    <section class="results-section">
-
-      <h2>🚩 開催別実績</h2>
-
-      <div id="resultsEventList">
-      </div>
-
+    <section class="results-section results-character-section">
+      <h2>▶ キャラクター別実績</h2>
+      <div id="resultsCharacterList"></div>
     </section>
 
+    <section class="results-section">
+      <h2>▶ 開催別実績（キャラクター別）</h2>
+      <div id="resultsEventList"></div>
+    </section>
 
     <section class="results-section">
-
       <h2>🏆 的中レース一覧</h2>
-
-      <div id="resultsHitRaceList">
-      </div>
-
+      <div id="resultsHitRaceList"></div>
     </section>
 
   </main>
@@ -4438,21 +4488,11 @@ function renderTodayPredictions(predictions) {
         window.predictionReturnToCurrent =
           document.getElementById("currentInfoPage").classList.contains("active");
 
-        window.predictionReturnToEventDetail =
-          document.getElementById("detailPage").classList.contains("active");
-
         const currentBackButton =
           document.getElementById("prediction-current-back-button");
         if (currentBackButton) {
           currentBackButton.style.display =
             window.predictionReturnToCurrent ? "block" : "none";
-        }
-
-        const eventDetailBackButton =
-          document.getElementById("prediction-detail-back-button");
-        if (eventDetailBackButton) {
-          eventDetailBackButton.style.display =
-            window.predictionReturnToEventDetail ? "block" : "none";
         }
 
         document.getElementById("topPage").style.display = "none";
@@ -4663,18 +4703,6 @@ function renderPredictionDetail(schedule, targetDate, selectedRaceNumber) {
       (url?'<a class="start-list-link" href="'+escapeHtml(url)+'" target="_blank" rel="noopener noreferrer"><span class="external-icon">↗</span><span>'+escapeHtml(raceNumber)+'R の出走表はこちら</span><span class="link-arrow">›</span></a>':'')+
       '</article>';
   }).join("");
-}
-
-
-function backToEventDetailFromPredictionDetail() {
-  const predictionPage = document.getElementById("predictionDetailPage");
-  const eventDetailPage = document.getElementById("detailPage");
-
-  if (predictionPage) predictionPage.classList.remove("active");
-  if (eventDetailPage) eventDetailPage.classList.add("active");
-
-  window.predictionReturnToEventDetail = false;
-  window.scrollTo(0, 0);
 }
 
 
@@ -5220,6 +5248,7 @@ function prefetchResults(targetMonth) {
       // 表示中の月と一致する場合だけ画面データを更新
       if (window.resultsCurrentMonth === targetMonth) {
         window.resultsData = response.results || [];
+        window.characterResultsData = response.characterResults || [];
         window.hitRacesData = response.hitRaces || [];
         window.resultsPrefetched = true;
       }
@@ -5266,7 +5295,7 @@ function prefetchResults(targetMonth) {
 
 resultsCurrentMonth = new Date(
   now.getFullYear(),
-  now.getMonth() - 1,
+  now.getMonth(),
   1
 );
 
@@ -5384,314 +5413,114 @@ window.resultsCurrentMonth = targetMonth;
     
 
     function renderResults() {
-
-  const results =
-    window.resultsData || [];
-
-  const hitRaces =
-    window.hitRacesData || [];
-
-  const monthElement =
-    document.getElementById("resultsMonth");
-
-  const eventList =
-    document.getElementById("resultsEventList");
-
-  const hitRaceList =
-    document.getElementById("resultsHitRaceList");
-
-  if (!monthElement || !eventList || !hitRaceList) {
-    return;
-  }
-
+  const results = window.resultsData || [];
+  const characterResults = window.characterResultsData || [];
+  const hitRaces = window.hitRacesData || [];
+  const monthElement = document.getElementById("resultsMonth");
+  const eventList = document.getElementById("resultsEventList");
+  const characterList = document.getElementById("resultsCharacterList");
+  const hitRaceList = document.getElementById("resultsHitRaceList");
+  if (!monthElement || !eventList || !characterList || !hitRaceList) return;
 
   const currentMonth = window.resultsCurrentMonth;
+  const parts = currentMonth.split("-");
+  const year = Number(parts[0]);
+  const month = Number(parts[1]);
+  monthElement.textContent = year + "年" + month + "月";
+  const monthStart = currentMonth + "-01";
+  const nextMonthDate = new Date(year, month, 1);
+  const monthEnd = nextMonthDate.getFullYear() + "-" + String(nextMonthDate.getMonth()+1).padStart(2,"0") + "-01";
 
-  const monthParts =
-    currentMonth.split("-");
-
-  const year =
-    Number(monthParts[0]);
-
-  const month =
-    Number(monthParts[1]);
-
-
-  monthElement.textContent =
-    year + "年" + month + "月";
-
-
-  const monthStart =
-    currentMonth + "-01";
-
-  const nextMonthDate =
-    new Date(year, month, 1);
-
-  const nextYear =
-    nextMonthDate.getFullYear();
-
-  const nextMonth =
-    String(
-      nextMonthDate.getMonth() + 1
-    ).padStart(2, "0");
-
-  const monthEnd =
-    nextYear +
-    "-" +
-    nextMonth +
-    "-01";
-
-
-  /*
-   * 開催別実績
-   */
-
-  const monthResults =
-    results.filter(function(item) {
-
-      return (
-  item.endDate >= monthStart &&
-  item.endDate < monthEnd
-);
-
-    });
-
+  const monthCharacterResults = characterResults.filter(item => item.endDate >= monthStart && item.endDate < monthEnd);
+  const monthResults = results.filter(item => item.endDate >= monthStart && item.endDate < monthEnd);
+  const useCharacterData = monthCharacterResults.length > 0;
 
   let predictionCount = 0;
   let hitCount = 0;
-  let honmeiCount = 0;
-  let taikouCount = 0;
-  let anaCount = 0;
+  if (useCharacterData) {
+    monthCharacterResults.forEach(item => {
+      predictionCount += Number(item.predictionRaces) || 0;
+      hitCount += Number(item.hitRaces) || 0;
+    });
+  } else {
+    monthResults.forEach(item => {
+      predictionCount += Number(item.predictionRaces) || 0;
+      hitCount += Number(item.hitRaces) || 0;
+    });
+  }
+  document.getElementById("resultsPredictionCount").textContent = predictionCount;
+  document.getElementById("resultsHitCount").textContent = hitCount;
+  document.getElementById("resultsHitRate").textContent = (predictionCount ? (hitCount / predictionCount * 100).toFixed(1) : "0.0") + "%";
 
-
-  monthResults.forEach(function(item) {
-
-    predictionCount +=
-      Number(item.predictionRaces) || 0;
-
-    hitCount +=
-      Number(item.hitRaces) || 0;
-
-    honmeiCount +=
-      Number(item.honmei) || 0;
-
-    taikouCount +=
-      Number(item.taikou) || 0;
-
-    anaCount +=
-      Number(item.ana) || 0;
-
+  const characterOrder = ["DOKOりん", "DOKOめぐ", "DOKOれお", "DOKOなぎ"];
+  const characterMeta = {
+    "DOKOりん": { image:"images/dokorin.png", color:"#e91e78" },
+    "DOKOめぐ": { image:"images/dokomegu.png", color:"#f39a00" },
+    "DOKOれお": { image:"images/dokoreo.png", color:"#1686df" },
+    "DOKOなぎ": { image:"images/dokonagi.png", color:"#9224a8" }
+  };
+  const esc = value => escapeHtml(String(value == null ? "" : value));
+  const charTotals = {};
+  characterOrder.forEach(name => charTotals[name] = {prediction:0, hit:0});
+  monthCharacterResults.forEach(item => {
+    if (!charTotals[item.characterName]) return;
+    charTotals[item.characterName].prediction += Number(item.predictionRaces) || 0;
+    charTotals[item.characterName].hit += Number(item.hitRaces) || 0;
   });
 
-
-  const predictionElement =
-    document.getElementById(
-      "resultsPredictionCount"
-    );
-
-  const hitElement =
-    document.getElementById(
-      "resultsHitCount"
-    );
-
-  const rateElement =
-    document.getElementById(
-      "resultsHitRate"
-    );
-
-
-  if (predictionElement) {
-
-    predictionElement.textContent =
-      predictionCount;
-
-  }
-
-
-  if (hitElement) {
-
-    hitElement.textContent =
-      hitCount;
-
-  }
-
-
-  if (rateElement) {
-
-    const rate =
-      predictionCount > 0
-        ? (
-            hitCount /
-            predictionCount *
-            100
-          ).toFixed(1)
-        : "0.0";
-
-    rateElement.textContent =
-      rate + "%";
-
-  }
-
-
-  /*
-   * 開催別実績一覧
-   */
-
-  if (!monthResults.length) {
-
-    eventList.innerHTML =
-      '<div class="results-empty">' +
-      'この月の実績はありません。' +
+  if (useCharacterData) {
+    characterList.innerHTML = characterOrder.map(name => {
+      const data = charTotals[name];
+      const rate = data.prediction ? (data.hit / data.prediction * 100).toFixed(1) : "0.0";
+      const meta = characterMeta[name];
+      return '<div class="results-character-row">' +
+        '<div class="results-character-name"><img src="'+meta.image+'" alt="'+name+'"><span style="background:'+meta.color+'">'+name+'</span></div>' +
+        '<div class="metric">予想<strong>'+data.prediction+'R</strong></div>' +
+        '<div class="metric">的中<strong>'+data.hit+'R</strong></div>' +
+        '<div class="metric rate">的中率<strong>'+rate+'%</strong></div>' +
       '</div>';
-
+    }).join("");
   } else {
-
-    eventList.innerHTML =
-      monthResults.map(function(item) {
-
-        return (
-
-          '<div class="results-event-card">' +
-
-            '<div class="results-event-name">' +
-              escapeHtml(item.venue) +
-            '</div>' +
-
-            '<div class="results-event-period">' +
-              escapeHtml(
-                formatResultsPeriod(
-                  item.startDate,
-                  item.endDate
-                )
-              ) +
-            '</div>' +
-
-            '<div class="results-event-data">' +
-
-              '<div class="results-event-data-item">' +
-                '<span class="label">予想</span>' +
-                '<span class="value">' +
-                  Number(item.predictionRaces || 0) +
-                  'R' +
-                '</span>' +
-              '</div>' +
-
-              '<div class="results-event-data-item hit">' +
-                '<span class="label">★ 本命</span>' +
-                '<span class="value">' +
-                  Number(item.honmei || 0) +
-                '</span>' +
-              '</div>' +
-
-              '<div class="results-event-data-item hit">' +
-                '<span class="label">○ 対抗</span>' +
-                '<span class="value">' +
-                  Number(item.taikou || 0) +
-                '</span>' +
-              '</div>' +
-
-              '<div class="results-event-data-item hit">' +
-                '<span class="label">▲ 穴狙い</span>' +
-                '<span class="value">' +
-                  Number(item.ana || 0) +
-                '</span>' +
-              '</div>' +
-
-              '<div class="results-event-data-item hit">' +
-                '<span class="label">的中</span>' +
-                '<span class="value">' +
-                  Number(item.hitRaces || 0) +
-                '</span>' +
-              '</div>' +
-
-            '</div>' +
-
-            '<div class="results-event-rate">' +
-              '的中率 ' +
-              escapeHtml(
-                formatResultsRate(item.hitRate)
-              ) +
-            '</div>' +
-
-          '</div>'
-
-        );
-
-      }).join("");
-
+    characterList.innerHTML = '<div class="results-empty">この月のキャラクター別実績はありません。</div>';
   }
 
-
-  /*
-   * 的中レース一覧
-   */
-
-  const monthHitRaces =
-    hitRaces.filter(function(item) {
-
-      return (
-        item.date >= monthStart &&
-        item.date < monthEnd
-      );
-
+  if (useCharacterData) {
+    const groups = {};
+    monthCharacterResults.forEach(item => {
+      const key = item.scheduleId || [item.venue,item.startDate,item.endDate].join("_");
+      if (!groups[key]) groups[key] = {venue:item.venue,startDate:item.startDate,endDate:item.endDate,characters:{}};
+      groups[key].characters[item.characterName] = item;
     });
-
-
-  if (!monthHitRaces.length) {
-
-    hitRaceList.innerHTML =
-      '<div class="results-empty">' +
-      'この月の的中レースはありません。' +
-      '</div>';
-
-  } else {
-
-    hitRaceList.innerHTML =
-      monthHitRaces.map(function(item) {
-
-        return (
-
-          '<div class="results-hit-race-card">' +
-
-            '<div class="results-hit-star">★</div>' +
-
-            '<div class="results-hit-info">' +
-
-              '<div class="results-hit-name">' +
-                escapeHtml(item.venue) +
-              '</div>' +
-
-              '<div class="results-hit-date">' +
-                escapeHtml(
-                  formatResultsDate(item.date)
-                ) +
-                '　' +
-                escapeHtml(item.race) +
-                'R' +
-              '</div>' +
-
-            '</div>' +
-
-            '<div>' +
-
-              '<div class="results-hit-type">' +
-                escapeHtml(item.prediction) +
-              '</div>' +
-
-              '<div class="results-hit-payout">' +
-                escapeHtml(item.payout) +
-              '</div>' +
-
-            '</div>' +
-
-          '</div>'
-
-        );
-
+    const eventGroups = Object.keys(groups).map(key => groups[key]);
+    eventList.innerHTML = eventGroups.map(group => {
+      let p=0,h=0;
+      characterOrder.forEach(name => { const d=group.characters[name]; if(d){p+=Number(d.predictionRaces)||0;h+=Number(d.hitRaces)||0;} });
+      const rate = p ? (h/p*100).toFixed(1) : "0.0";
+      const cards = characterOrder.map(name => {
+        const d=group.characters[name] || {predictionRaces:0,hitRaces:0};
+        const cp=Number(d.predictionRaces)||0, ch=Number(d.hitRaces)||0;
+        const cr=cp ? (ch/cp*100).toFixed(1) : "0.0";
+        const meta=characterMeta[name];
+        return '<div class="results-event-character"><span class="name" style="background:'+meta.color+'">'+name+'</span><div class="numbers">予想　<strong>'+cp+'R</strong><br>的中　<strong>'+ch+'R</strong></div><div class="rate">'+cr+'%</div></div>';
       }).join("");
-
+      return '<div class="results-event-card"><div class="results-event-top"><div class="results-event-heading"><div class="results-event-name">'+esc(group.venue)+'</div><div class="results-event-period">'+esc(formatResultsPeriod(group.startDate,group.endDate))+'</div></div><div class="results-event-total"><div class="results-event-total-title">開催合計</div><div class="results-event-total-values"><div>予想<strong>'+p+'R</strong></div><div>的中<strong>'+h+'R</strong></div><div>的中率<strong>'+rate+'%</strong></div></div></div></div><div class="results-event-characters">'+cards+'</div></div>';
+    }).join("");
+  } else if (monthResults.length) {
+    eventList.innerHTML = monthResults.map(item => '<div class="results-event-card"><div class="results-event-name">'+esc(item.venue)+'</div><div class="results-event-period">'+esc(formatResultsPeriod(item.startDate,item.endDate))+'</div><div class="results-event-total-values"><div>予想<strong>'+Number(item.predictionRaces||0)+'R</strong></div><div>的中<strong>'+Number(item.hitRaces||0)+'R</strong></div><div>的中率<strong>'+esc(formatResultsRate(item.hitRate))+'</strong></div></div></div>').join("");
+  } else {
+    eventList.innerHTML = '<div class="results-empty">この月の実績はありません。</div>';
   }
 
+  const monthHitRaces = hitRaces.filter(item => item.date >= monthStart && item.date < monthEnd);
+  if (!monthHitRaces.length) {
+    hitRaceList.innerHTML = '<div class="results-empty">この月の的中レースはありません。</div>';
+  } else {
+    const rows = monthHitRaces.map(item => {
+      const meta = characterMeta[item.characterName] || {color:"#777"};
+      return '<tr><td>★</td><td>'+esc(item.venue)+'</td><td>'+esc(formatResultsDate(item.date))+'</td><td>'+esc(item.race)+'R</td><td><span class="results-hit-character" style="background:'+meta.color+'">'+esc(item.characterName || "未登録")+'</span></td><td>'+esc(item.prediction)+'</td><td class="results-hit-payout">'+esc(item.payout)+'</td></tr>';
+    }).join("");
+    hitRaceList.innerHTML = '<div class="results-hit-table-wrap"><table class="results-hit-table"><thead><tr><th></th><th>開催名</th><th>日付</th><th>レース</th><th>予想者</th><th>予想</th><th>配当（当日）</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+  }
 }
 
 
@@ -5785,9 +5614,11 @@ function backToTopFromResults() {
 // 予想実績：月切り替え
 // ========================================
 
+window.characterResultsData = window.characterResultsData || [];
+
 let resultsCurrentMonth = new Date(
   new Date().getFullYear(),
-  new Date().getMonth() - 1,
+  new Date().getMonth(),
   1
 );
 
@@ -5805,6 +5636,7 @@ window.resultsCurrentMonth = targetMonth;
 
 // 月が変わったので、古いデータを消してから取得する
 window.resultsData = [];
+window.characterResultsData = [];
 window.hitRacesData = [];
 window.resultsPrefetched = false;
 
