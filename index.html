@@ -2191,6 +2191,21 @@
   }
 }
 
+/* 予想実績画面：スマートフォンの表示領域に合わせる */
+@media (max-width: 600px) {
+  #resultsPage {
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    max-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
 /* ガールズキャラクターメニューのアイコン背景 */
 .girls-character-menu-icon svg {
   width: 76px;
